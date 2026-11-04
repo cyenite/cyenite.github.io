@@ -10,6 +10,12 @@ export default function Glyph({ shape, size = 16 }) {
         square: <rect x="2.5" y="2.5" width={size - 5} height={size - 5} />,
         circle: <circle cx={half} cy={half} r={half - 2.5} />,
         diamond: <path d={`M ${half} 1.5 L ${size - 1.5} ${half} L ${half} ${size - 1.5} L 1.5 ${half} Z`} />,
+        chevron: (
+            <>
+                <path d={`M 2 ${size - 4.5} L ${half} 3 L ${size - 2} ${size - 4.5}`} />
+                <path d={`M 2 ${size - 1.5} L ${half} ${size - 7} L ${size - 2} ${size - 1.5}`} />
+            </>
+        ),
         cross: (
             <>
                 <path d={`M ${half} 2 L ${half} ${size - 2}`} />
