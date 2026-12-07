@@ -1,17 +1,14 @@
 /**
- * Survey control data.
+ * The show.
  *
- * Every project is a control station on one continuous plane. Position is
- * derived, never authored: `x` from the date, `y` from the band, plus a
- * seeded offset so the plot reads as a survey rather than a spreadsheet.
- *
- * `order` mirrors real triangulation orders and drives label priority, which
- * is how a map decides what to name at a given scale. `kind` drives glyph
- * geometry so the plot stays readable in greyscale.
+ * One night, seven scenes. Every number the page prints is derived from this
+ * file: the running order, the set counts and the rig weights. Nothing is
+ * numbered by hand, so adding a project cannot make a count stale anywhere
+ * else.
  */
 
-export const EPOCH = 2018.5;
-export const HORIZON = 2026.92;
+export const FIRST_YEAR = 2018.5;
+export const LAST_YEAR = 2026.92;
 
 export const KINDS = {
     app: { glyph: 'circle', label: 'Mobile application' },
@@ -19,42 +16,10 @@ export const KINDS = {
     platform: { glyph: 'square', label: 'Web platform' },
     extension: { glyph: 'diamond', label: 'Editor extension' },
     tool: { glyph: 'chevron', label: 'Developer instrument' },
+    desktop: { glyph: 'triangle', label: 'Desktop application' },
     research: { glyph: 'benchmark', label: 'Applied research' },
     instrument: { glyph: 'triangle', label: 'Market instrument' },
 };
-
-export const SHEETS = [
-    {
-        id: 'control',
-        code: '01',
-        name: 'Control',
-        note: 'Primary station and observer',
-    },
-    {
-        id: 'survey',
-        code: '02',
-        name: 'Activities',
-        note: 'Everything built, 2018 to 2026',
-    },
-    {
-        id: 'section',
-        code: '03',
-        name: 'Section',
-        note: 'Where the training came from',
-    },
-    {
-        id: 'legend',
-        code: '04',
-        name: 'Legend',
-        note: 'Key, tools, and how to reach me',
-    },
-    {
-        id: 'fieldbook',
-        code: '05',
-        name: 'Field book',
-        note: 'Observations, corrections, and misclosure',
-    },
-];
 
 export const OBSERVER = {
     name: 'Aaron Rono',
@@ -62,17 +27,17 @@ export const OBSERVER = {
     role: 'Software Engineer',
     post: 'Mobile Software Engineer, Solutech Limited',
     postLink: 'https://solutech.co.ke',
-    datum: 'Nairobi, Kenya',
+    city: 'Nairobi, Kenya',
     coordinate: { lat: -1.286389, lon: 36.817223 },
     summary:
-        'Trained as a surveyor, working as a software engineer. I read Geomatics and Geospatial Information Systems, then spent eight years shipping mobile applications, web platforms, and instruments for measuring markets. Most of what is here exists because the instrument for the job did not.',
+        'A software engineer of eight years: mobile applications in Flutter and Dart, web platforms, systems and developer tooling in Rust and TypeScript, and instruments for measuring markets. Most of what is here exists because the tool for the job did not. The degree behind it is Geomatics and Geospatial Information Systems, which is where the spatial and remote-sensing work comes from.',
     lines: [
         'Mobile engineering at Solutech Limited, principally Flutter and Dart.',
         'Systems and developer tooling in Rust and TypeScript: Android instances, live screen zoom, Flutter code push.',
         'Quantitative work: distribution models, market-cycle mapping, trade analytics, and a native MetaTrader terminal.',
         'Geospatial and remote-sensing tooling carried over from the degree.',
-        'Away from a keyboard: guitar, audiobooks, and an unreasonable number of hours in games.',
     ],
+    offClock: 'Guitar, audiobooks, and an unreasonable number of hours in games.',
 };
 
 export const CONTACT = {
@@ -90,7 +55,7 @@ export const PROFILE = [
         detail: 'Mobile Software Engineer',
         note: 'Flutter and Dart in production, field-facing logistics and distribution software.',
         from: 2025.17,
-        to: HORIZON,
+        to: LAST_YEAR,
     },
     {
         id: 'fleetsimplify',
@@ -153,16 +118,28 @@ export const PROJECTS = [
         blurb: 'Routes each step of a coding task to the cheapest model that will get it right: Haiku scouts, Sonnet builds, Opus designs and takes the hard parts. A live panel reports what each agent cost against running everything on Opus.',
     },
     {
-        id: 'openterm5',
+        id: 'openstage',
+        kind: 'desktop',
+        band: 'web',
+        name: 'OpenStage',
+        date: 'Nov 2026',
+        year: 2026.83,
+        order: 1,
+        link: 'https://github.com/cyenite/OpenStage',
+        stack: ['TypeScript', 'React', 'Electron'],
+        blurb: 'Open-source presentation software for churches: lyrics, scripture, backgrounds, lower thirds, and a separate stage display for the people on the platform. Built for East African services, bilingual, on the modest machines they actually run.',
+    },
+    {
+        id: 'openterm',
         kind: 'instrument',
         band: 'quant',
-        name: 'OpenTerm5',
+        name: 'OpenTerm',
         date: 'Oct 2026',
         year: 2026.75,
         order: 1,
-        link: 'https://github.com/cyenite/OpenTerm5',
+        link: 'https://github.com/cyenite/OpenTerm',
         stack: ['TypeScript', 'Electron', 'Technical analysis'],
-        blurb: 'MetaTrader 5 terminal running natively on Linux, macOS and Windows, with no Wine and no virtual machine. Charts and indicators, a trade copier, prop-firm risk guards, and webhook signals.',
+        blurb: 'One native desktop terminal for MetaTrader 5, cTrader, Bybit and Binance accounts on Linux, macOS and Windows, with no Wine and no virtual machine. Pro charts, risk-based orders, a trade copier, prop-firm guards, backtesting and webhook signals.',
     },
     {
         id: 'annex',
@@ -321,6 +298,18 @@ export const PROJECTS = [
         blurb: 'Interactive music-theory trainer: intervals, scales, and instrument practice built as graded exercises.',
     },
     {
+        id: 'habit-hero',
+        kind: 'app',
+        band: 'mobile',
+        name: 'Habit Hero',
+        date: 'Feb 2025',
+        year: 2025.08,
+        order: 2,
+        link: 'https://github.com/cyenite/habit-hero',
+        stack: ['Dart', 'Flutter', 'Firebase'],
+        blurb: 'Habit tracker with flexible scheduling, per-habit reminders, streaks, a statistics dashboard, and an experience and levelling system that makes the streak worth keeping.',
+    },
+    {
         id: 'tradescribe',
         kind: 'platform',
         band: 'quant',
@@ -441,6 +430,18 @@ export const PROJECTS = [
         blurb: 'A smaller surface for GraphQL queries, mutations, and subscriptions in Flutter. Published on pub.dev.',
     },
     {
+        id: 'car-tools',
+        kind: 'app',
+        band: 'mobile',
+        name: 'Car Management Tools',
+        date: 'Nov 2022',
+        year: 2022.83,
+        order: 3,
+        link: 'https://github.com/cyenite/Car-Management-Tools',
+        stack: ['Dart', 'Flutter'],
+        blurb: 'Vehicle inspection and upkeep on a phone: condition checks against a standing list, service history, and the paperwork for each car.',
+    },
+    {
         id: 'royale-gaming',
         kind: 'app',
         band: 'mobile',
@@ -487,6 +488,30 @@ export const PROJECTS = [
         link: 'https://github.com/cyenite/dekut_cu',
         stack: ['Flutter', 'Dart', 'Firebase', 'JavaScript'],
         blurb: 'Campus Christian Union app handling fellowships, bible studies, events, announcements, and offering.',
+    },
+    {
+        id: 'face-attendance',
+        kind: 'research',
+        band: 'spatial',
+        name: 'Face Attendance',
+        date: 'Nov 2019',
+        year: 2019.83,
+        order: 2,
+        link: 'https://github.com/cyenite/Face-Attendance-WPF',
+        stack: ['C#', 'WPF', 'Azure Face API'],
+        blurb: 'Takes a register from the room rather than from a sheet: locates up to sixty-four face frames in a single camera frame and matches them against the enrolled set.',
+    },
+    {
+        id: 'geo-notebooks',
+        kind: 'research',
+        band: 'spatial',
+        name: 'Geo Notebooks',
+        date: 'Oct 2019',
+        year: 2019.75,
+        order: 2,
+        link: 'https://github.com/cyenite/Geo-Notebooks',
+        stack: ['Python', 'Jupyter', 'GIS'],
+        blurb: 'Working notebooks from the geomatics degree: building footprints, constituency boundaries, and feature counts over Kenyan datasets.',
     },
     {
         id: 'gas-monitor',
@@ -597,6 +622,30 @@ export const PROJECTS = [
         blurb: 'Storefront for buying and renting e-books.',
     },
     {
+        id: 'expense-analysis',
+        kind: 'app',
+        band: 'mobile',
+        name: 'Expense Analysis',
+        date: 'Oct 2019',
+        year: 2019.75,
+        order: 3,
+        link: 'https://github.com/cyenite/Kenova-Expense-analyzer',
+        stack: ['C#', 'Xamarin', 'SQLite'],
+        blurb: 'Personal spending tracker with the ledger held locally, so the month adds up without an account or a connection.',
+    },
+    {
+        id: 'flood-graph',
+        kind: 'app',
+        band: 'spatial',
+        name: 'Flood Graph',
+        date: 'Nov 2019',
+        year: 2019.83,
+        order: 3,
+        link: 'https://github.com/cyenite/Flood-Graph',
+        stack: ['Java', 'Android'],
+        blurb: 'Water level against time for the place you are standing in, with daily to yearly statistics and a notification when the level near you moves.',
+    },
+    {
         id: 'kazilink',
         kind: 'app',
         band: 'mobile',
@@ -670,7 +719,12 @@ export const PROJECTS = [
     },
 ];
 
-export const BAND_LABELS = [
+/**
+ * The running order. Declaration order is the order of the night and the only
+ * place it is stated; cue numbers, set numbers and the index all derive from
+ * it, so a set cannot be moved here and stay put somewhere else.
+ */
+export const SETS = [
     {
         id: 'tooling',
         name: 'Developer tooling',
@@ -687,7 +741,7 @@ export const BAND_LABELS = [
         id: 'web',
         name: 'Web platforms',
         note: 'Laravel, Vue, React',
-        about: 'Products with their own back end, database, and dashboard, rather than a single page.',
+        about: 'Products with a back end, a database and a dashboard of their own, or a desktop shell of their own, rather than a single page.',
     },
     {
         id: 'quant',
@@ -716,12 +770,12 @@ export const TOOL_GROUPS = [
     {
         id: 'frameworks',
         name: 'Frameworks',
-        items: ['Flutter', 'React', 'Vue', 'Laravel', 'Node.js', 'NestJS', 'Electron', 'Tauri', 'Qt'],
+        items: ['Flutter', 'React', 'Vue', 'Laravel', 'Node.js', 'NestJS', 'Electron', 'Tauri', 'Xamarin', 'WPF', 'Qt'],
     },
     {
         id: 'data',
         name: 'Data & services',
-        items: ['Firebase', 'MongoDB', 'PostgreSQL', 'GraphQL', 'Docker', 'OpenAI', 'Gemini'],
+        items: ['Firebase', 'MongoDB', 'PostgreSQL', 'SQLite', 'GraphQL', 'Docker', 'OpenAI', 'Gemini', 'Azure Face API'],
     },
     {
         id: 'spatial',
@@ -731,7 +785,7 @@ export const TOOL_GROUPS = [
     {
         id: 'platforms',
         name: 'Platforms',
-        items: ['Android', 'Linux', 'STM32', 'VS Code API', 'IntelliJ', 'Claude Code', 'cTrader API', 'MIDI'],
+        items: ['Android', 'Linux', 'STM32', 'Jupyter', 'VS Code API', 'IntelliJ', 'Claude Code', 'cTrader API', 'MIDI'],
     },
     {
         id: 'methods',
@@ -740,211 +794,43 @@ export const TOOL_GROUPS = [
     },
 ];
 
-export const STATIONS = PROJECTS.map((project, index) => ({
+/**
+ * The running order: everything newest first, across every discipline. A cue
+ * number is therefore a position in the whole chronology, so it stays the same
+ * whichever lane is being read and a filtered lane shows which slice of the
+ * timeline it owns.
+ */
+const ORDERED = [...PROJECTS].sort((a, b) => b.year - a.year);
+
+export const TRACKS = ORDERED.map((project, index) => ({
     ...project,
     index,
-    glyph: KINDS[project.kind].glyph,
+    cue: String(index + 1).padStart(2, '0'),
+    mark: KINDS[project.kind].glyph,
     kindLabel: KINDS[project.kind].label,
 }));
 
-export const STATION_BY_ID = Object.fromEntries(STATIONS.map((s) => [s.id, s]));
+export const TRACK_BY_ID = Object.fromEntries(TRACKS.map((track) => [track.id, track]));
 
-export const TOOL_COUNTS = STATIONS.reduce((counts, station) => {
-    for (const tool of station.stack) counts[tool] = (counts[tool] ?? 0) + 1;
+export const TOOL_COUNTS = TRACKS.reduce((counts, track) => {
+    for (const tool of track.stack) counts[tool] = (counts[tool] ?? 0) + 1;
     return counts;
 }, {});
 
-export const BAND_COUNTS = STATIONS.reduce((counts, station) => {
-    counts[station.band] = (counts[station.band] ?? 0) + 1;
+export const SET_COUNTS = TRACKS.reduce((counts, track) => {
+    counts[track.band] = (counts[track.band] ?? 0) + 1;
     return counts;
 }, {});
 
-/**
- * The register: every station grouped under its band, newest first. Band order
- * is the declaration order of BAND_LABELS, so the page cannot drift from it.
- */
-export const REGISTER = BAND_LABELS.map((band) => ({
-    ...band,
-    stations: STATIONS.filter((station) => station.band === band.id).sort((a, b) => b.year - a.year),
+export const SETLIST = SETS.map((set, index) => ({
+    ...set,
+    number: String(index + 1).padStart(2, '0'),
+    tracks: TRACKS.filter((track) => track.band === set.id),
 }));
 
-export const TOOL_INDEX = TOOL_GROUPS.map((group) => ({
+export const RIG = TOOL_GROUPS.map((group) => ({
     ...group,
     items: group.items
         .map((name) => ({ name, count: TOOL_COUNTS[name] ?? 0 }))
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
 }));
-
-/**
- * Field book observations.
- *
- * Every entry is a wrong reading that was actually booked while building this
- * site, kept with the correction that followed. `kind` is the surveying error
- * taxonomy, not a severity rating: a gross error is a blunder, a systematic
- * error has a sign and repeats, a random error can only be bounded.
- *
- * This list is the source. There is no second copy in `.docs/`, because a
- * second hand-kept list is exactly what OBS 10 is about.
- */
-
-export const ERROR_CLASSES = {
-    gross: {
-        mark: 'struck',
-        label: 'Gross',
-        note: 'A blunder. The reading is wrong rather than biased, and repeating it does not improve it.',
-    },
-    systematic: {
-        mark: 'offset',
-        label: 'Systematic',
-        note: 'A bias in the instrument or the method. It repeats, it has a sign, and it is correctable once named.',
-    },
-    random: {
-        mark: 'scatter',
-        label: 'Random',
-        note: 'Residual noise in the conditions. It cannot be removed, only bounded by observing again.',
-    },
-};
-
-export const OBSERVATIONS = [
-    {
-        id: 'build-collision',
-        kind: 'gross',
-        area: 'Build',
-        booked: 'I’ll run a production build to check my change while the dev server is up.',
-        found: 'Both commands share the .next directory, so the build clobbers the running server’s chunks. The page keeps serving, never hydrates, and prints no console error.',
-        fix: 'Stop the dev server before building, or clear .next and restart.',
-    },
-    {
-        id: 'clean-console',
-        kind: 'systematic',
-        area: 'Hydration',
-        booked: 'The server is returning 200s and the console is clean, so the app is fine.',
-        found: 'After enough Fast Refresh cycles React stops attaching at all, and a hard reload does not always clear it.',
-        fix: 'Check a signal the failure cannot fake: the plane carrying an inline transform, or the status bar carrying text. Then restart the server.',
-    },
-    {
-        id: 'pointer-capture',
-        kind: 'systematic',
-        area: 'Pointer',
-        booked: 'Capturing the pointer on the root is the standard way to keep a drag alive.',
-        found: 'Capture redirects pointerup away from whatever sits under the cursor, so every control overlaying the plane stops responding, silently. The root is full-screen, so capture buys nothing.',
-        fix: 'Listen for pointerup on the window instead, and skip the gesture for targets inside the apparatus.',
-    },
-    {
-        id: 'focus-scroll',
-        kind: 'gross',
-        area: 'Focus',
-        booked: 'The container has overflow hidden, so it cannot scroll.',
-        found: 'It can, programmatically. Moving focus to an off-screen descendant scrolls it into view, and because position comes from a transform rather than from scroll, the whole interface shifts by thousands of pixels and does not come back.',
-        fix: 'Use overflow clip, and reset scrollLeft and scrollTop on any scroll event.',
-    },
-    {
-        id: 'lazy-initial-state',
-        kind: 'systematic',
-        area: 'Hydration',
-        booked: 'A lazy initial state only runs once, so reading the window there is safe.',
-        found: 'It runs on the server too, where there is no window and the fallback differs. The markup mismatches and hydration fails.',
-        fix: 'Make initial state identical on both sides, and apply deep links and measured fits in an effect after mount.',
-    },
-    {
-        id: 'resize-observer',
-        kind: 'random',
-        area: 'Render',
-        booked: 'The ResizeObserver will report the viewport before first paint.',
-        found: 'It is not guaranteed to, and some embedded renderers never deliver it at all, which pins the viewport to its placeholder size and puts every sheet off centre.',
-        fix: 'Measure the root element directly and treat the observer as a change signal rather than a source.',
-    },
-    {
-        id: 'animation-frame',
-        kind: 'random',
-        area: 'Timing',
-        booked: 'requestAnimationFrame will obviously fire.',
-        found: 'In background tabs and non-compositing renderers it does not, which strands a flight halfway.',
-        fix: 'Any animation that must reach a known end state needs a timer that lands it.',
-    },
-    {
-        id: 'screenshot-truth',
-        kind: 'systematic',
-        area: 'Method',
-        booked: 'I’ll check the layout from a screenshot.',
-        found: 'The browser pane composites on demand and its screenshots lag the DOM by a full interaction. It also reports the document as unfocused, so focus behaviour cannot be exercised there at all.',
-        fix: 'Measure bounding rectangles and computed styles. Keep screenshots for gross visual review.',
-    },
-    {
-        id: 'computed-colour',
-        kind: 'systematic',
-        area: 'Colour',
-        booked: 'The computed colour comes back as rgb, so I can parse the three numbers.',
-        found: 'Chrome serialises computed colours in the space they were authored in, so an OKLCH token returns OKLCH. Parsing those numbers as RGB yields contrast ratios that look plausible and are completely wrong.',
-        fix: 'Paint the colour into a one-pixel canvas and read the pixel back.',
-    },
-    {
-        id: 'skills-list',
-        kind: 'gross',
-        area: 'Data',
-        booked: 'I’ll add the new tool to the skills list.',
-        found: 'There is no skills list. The tool groups name the tools, and every count on the legend derives from the project data.',
-        fix: 'Add the project; the index updates itself. A second hand-kept list is what the derivation exists to prevent.',
-    },
-    {
-        id: 'station-nudge',
-        kind: 'gross',
-        area: 'Geometry',
-        booked: 'Station positions are authored, so I’ll nudge this one.',
-        found: 'Easting comes from the date and northing from the band, and both are then relaxed by the declutter pass. Editing a coordinate has no effect at all.',
-        fix: 'Change the date, the band, or the triangulation order.',
-    },
-    {
-        id: 'horizon-shift',
-        kind: 'systematic',
-        area: 'Geometry',
-        booked: 'Extending the horizon year is a one-line change.',
-        found: 'It rescales the time axis, so every station moves and the declutter pass re-solves.',
-        fix: 'Re-check label collisions across every zoom tier afterwards.',
-    },
-    {
-        id: 'unreachable-sheet',
-        kind: 'gross',
-        area: 'Plane',
-        booked: 'A new sheet needs a position and an entry in the sheet list, and that is all.',
-        found: 'The viewport clamps to pan limits tuned to the old extent, so a sheet placed outside them cannot be reached. The flight stops short, the sheet index still highlights it, and nothing reports an error.',
-        fix: 'Extend the pan limits and the contour field along with the sheet, then confirm the flight lands on it rather than near it.',
-    },
-    {
-        id: 'narrow-overflow',
-        kind: 'systematic',
-        area: 'Layout',
-        booked: 'The narrow layout is the same sheet in one column, so its position still holds.',
-        found: 'Sheet coordinates are shared across breakpoints but heights are not. A dense sheet more than doubles in height at 330px wide and runs straight through the sheet below it.',
-        fix: 'Position a tall sheet by its narrow height, and assert that no two sheets overlap at both widths.',
-    },
-    {
-        id: 'cross-band-labels',
-        kind: 'systematic',
-        area: 'Geometry',
-        booked: 'The declutter pass separates labels, so a new project cannot collide with an old one.',
-        found: 'It relaxes each band on its own. Neighbouring bands reach within 30 units of each other, so a pair split across two of them is never examined, and one landed 92 units apart where 95 were needed.',
-        fix: 'Relax each band, then relax the whole plot once more with every station clamped to its own band.',
-    },
-    {
-        id: 'silent-overflow',
-        kind: 'systematic',
-        area: 'Layout',
-        booked: 'A sheet declares a height, so its content fits inside it.',
-        found: 'Nothing clips a sheet, so content that outgrows its box simply paints past it. The legend had been 79 units over before anyone looked, while framing, bounds and terrain seeding all went on using the declared height.',
-        fix: 'Assert that every sheet contains its own children, and take the box from the measured content whenever a derived list grows.',
-    },
-    {
-        id: 'navigation-as-argument',
-        kind: 'gross',
-        area: 'Design',
-        booked: 'If the interface is the argument, then the navigation should carry it.',
-        found: 'Zoom was made to carry the information architecture, so every piece of content had to be small, far away and behind an interaction. The opening view of the work named twelve of forty-four projects, the rest were unlabelled dots, and the apparatus took a seventh of the screen before counting the space it cleared around itself.',
-        fix: 'Put the strangeness in the vocabulary and the furniture, and let the page scroll. The theme survived the navigation being deleted, which is the test of whether it was ever the theme.',
-    },
-];
-
-export const OBSERVATION_COUNTS = OBSERVATIONS.reduce((counts, observation) => {
-    counts[observation.kind] = (counts[observation.kind] ?? 0) + 1;
-    return counts;
-}, {});

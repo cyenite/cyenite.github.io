@@ -1,10 +1,10 @@
 import Head from 'next/head';
 
-import { PROJECTS } from '../../data/survey';
+import { TRACKS } from '../../data/show';
 
-const TITLE = 'Aaron Rono — The Survey';
+const TITLE = 'Aaron Rono - Benchmark';
 const DESCRIPTION =
-    `The portfolio of Aaron Rono, a software engineer trained in geomatics: ${PROJECTS.length} shipped projects in Flutter, Rust, TypeScript and Pine Script, kept as a set of survey sheets.`;
+    `The portfolio of Aaron Rono, a software engineer: ${TRACKS.length} shipped projects across mobile, web, developer tooling and market analytics, in Flutter, Rust, TypeScript and Pine Script.`;
 const URL = 'https://cyenite.github.io/';
 const IMAGE = `${URL}images/logos/logo_1200.png`;
 
@@ -17,11 +17,11 @@ export default function Meta() {
             <meta name="description" content={DESCRIPTION} />
             <meta name="author" content="Aaron Rono" />
             <meta name="robots" content="index, follow" />
-            <meta name="theme-color" content="#f1f5f7" />
+            <meta name="theme-color" content="#080809" />
             <link rel="canonical" href={URL} />
 
             <meta property="og:type" content="website" />
-            <meta property="og:site_name" content="Aaron Rono — The Survey" />
+            <meta property="og:site_name" content={TITLE} />
             <meta property="og:title" content={TITLE} />
             <meta property="og:description" content={DESCRIPTION} />
             <meta property="og:url" content={URL} />
@@ -45,7 +45,7 @@ export default function Meta() {
                         name: 'Aaron Rono',
                         alternateName: 'cyenite',
                         url: URL,
-                        jobTitle: 'Mobile Software Engineer',
+                        jobTitle: 'Software Engineer',
                         worksFor: { '@type': 'Organization', name: 'Solutech Limited' },
                         alumniOf: {
                             '@type': 'CollegeOrUniversity',

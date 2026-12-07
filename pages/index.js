@@ -1,11 +1,11 @@
 import Meta from '../components/SEO/Meta';
-import Survey from '../components/survey/Survey';
+import Panel from '../components/panel/Panel';
 
 export default function Home() {
     return (
         <>
             <Meta />
-            <Survey />
+            <Panel />
         </>
     );
 }
