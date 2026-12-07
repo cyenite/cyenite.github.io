@@ -1,10 +1,10 @@
 import Head from 'next/head';
 
-import { PROJECTS } from '../../data/survey';
+import { TRACKS } from '../../data/show';
 
-const TITLE = 'Aaron Rono — The Survey';
+const TITLE = 'Aaron Rono - Benchmark';
 const DESCRIPTION =
-    `The portfolio of Aaron Rono, a software engineer trained in geomatics, plotted as a survey sheet: ${PROJECTS.length} projects as control stations on one continuous plane.`;
+    `The portfolio of Aaron Rono, a software engineer: ${TRACKS.length} shipped projects across mobile, web, developer tooling and market analytics, in Flutter, Rust, TypeScript and Pine Script.`;
 const URL = 'https://cyenite.github.io/';
 const IMAGE = `${URL}images/logos/logo_1200.png`;
 
@@ -17,11 +17,11 @@ export default function Meta({ title = TITLE, description = DESCRIPTION, path = 
             <meta name="description" content={description} />
             <meta name="author" content="Aaron Rono" />
             <meta name="robots" content="index, follow" />
-            <meta name="theme-color" content="#f1f5f7" />
+            <meta name="theme-color" content="#080809" />
             <link rel="canonical" href={`${URL}${path}`} />
 
             <meta property="og:type" content="website" />
-            <meta property="og:site_name" content="Aaron Rono — The Survey" />
+            <meta property="og:site_name" content={TITLE} />
             <meta property="og:title" content={title} />
             <meta property="og:description" content={description} />
             <meta property="og:url" content={`${URL}${path}`} />
@@ -45,7 +45,7 @@ export default function Meta({ title = TITLE, description = DESCRIPTION, path = 
                         name: 'Aaron Rono',
                         alternateName: 'cyenite',
                         url: URL,
-                        jobTitle: 'Mobile Software Engineer',
+                        jobTitle: 'Software Engineer',
                         worksFor: { '@type': 'Organization', name: 'Solutech Limited' },
                         alumniOf: {
                             '@type': 'CollegeOrUniversity',

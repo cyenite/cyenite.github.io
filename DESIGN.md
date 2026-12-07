@@ -1,5 +1,10 @@
 # Design
 
+> **Stale.** This document describes The Survey, a theme replaced by Overdrive
+> and then by Benchmark (`components/panel/`). The only part still true of the
+> shipped site is **Sheet 05: Activity**, which documents `/activity/` and the
+> deliberate GitHub-native exception it is built on.
+
 Visual system for **The Survey**, the portfolio of Aaron Rono. Companion to PRODUCT.md, which owns strategy.
 
 ---
@@ -61,7 +66,9 @@ Terrain tinting between contour intervals. Extremely low chroma so overlaid text
 
 `0.965 0.006 215` → `0.945 0.012 200` → `0.925 0.016 190` → `0.905 0.020 182` → `0.885 0.024 176`
 
-Colour never encodes meaning alone. Station types carry distinct glyph geometry (triangle, square, circle, diamond) so the map reads in greyscale and under colour-vision deficiency.
+Colour never encodes meaning alone. Station types carry distinct glyph geometry (triangle, square, circle, diamond) so the map reads in greyscale and under colour-vision deficiency. Sheet 05's error classes follow the same rule with their own marks.
+
+On Sheet 05 vermilion is reserved for the correction: the `Corr` field name, the class counts, and the tally line. The marks themselves are graphite, so the one saturated voice still means "this is the live part".
 
 ---
 
@@ -105,63 +112,48 @@ Uppercase is reserved for titleblock field names and the status bar, where it mi
 
 ## Layout
 
-**One continuous plane, not a stack of sections.** The viewport is a window onto a coordinate space roughly 4000 × 2600 survey units. There is no page scroll; `overflow` is hidden on `html, body`.
+**One scrolling page, five numbered sheets.** The page is a set of drawing sheets laid on a board: the graticule belongs to the board and shows only in the margins beyond the sheet column, so the sheets themselves stay clean paper. The column is capped at 1240px and carries a hairline rule down each edge.
 
-Four sheets occupy regions of the same space and are reached by panning or by flight from the sheet index:
+| Sheet | Content |
+|---|---|
+| `01 CONTROL` | Name plate, role, the thesis, contact, field notes |
+| `02 ACTIVITIES` | The register: 44 projects grouped by band, newest first |
+| `03 SECTION` | Training and posts as a borehole log |
+| `04 LEGEND` | Symbology key, tool index, contact, resume |
+| `05 FIELD BOOK` | Readings booked wrong while building the site, with their corrections |
 
-| Sheet | Region | Content |
-|---|---|---|
-| `01 CONTROL` | centre | Name plate, role, current position, interests |
-| `02 ACTIVITIES` | east | 35 stations, plotted by date and kind of work |
-| `03 SECTION` | south | Training and post as a borehole log |
-| `04 LEGEND` | west | Symbology key, tool index, contact, resume |
+Navigation is ordinary: anchors, a sticky index, browser back. The strangeness lives in the vocabulary and the furniture, never in how you move.
 
-### Level of detail
+### The register
 
-Zoom drives density, replacing page hierarchy. Naming is not a single threshold but a priority, taken from each station's triangulation order, which is how a map decides what to name at a given scale.
+Sheet 02 is a drawing register rather than a card grid. Each band is a titled block with a derived count and a plain-language note on what it covers; each project is a row with the kind glyph, name, date, kind, blurb, full stack, and the link, all visible at once. Nothing is behind a disclosure, because a visitor has about twenty seconds and the work is the argument.
 
-| Element | Appears at | Notes |
-|---|---|---|
-| Station glyph | always | Shape encodes kind, independent of colour |
-| First-order name | `≥ 0.19` | The eight published products, named from the overview outward |
-| Second-order name | `≥ 0.62` | Notable work |
-| Third-order name | `≥ 0.98` | Early and archive work |
-| Date and kind | `≥ 0.72` | |
-| Stack tags | `≥ 1.15` | Two tags plus an overflow count |
-| Full callout | on selection | A disclosure, not a zoom threshold |
-
-Gates are written as CSS custom properties on the plane and consumed as `opacity`, so crossing a threshold costs one property write rather than a React render. The full callout is deliberately not zoom-driven: thirty-seven expanded callouts at close range would be unreadable, and a disclosure gives screen readers a state to act on.
-
-Label positions are relaxed apart by a declutter pass over the plotted data. Required clearance is derived per pair from the scale at which both labels first appear together, so primaries get wide separation in plane units and third-order labels, which only ever appear close in, get very little. Verified at zero collisions across every tier.
+Triangulation order survives as scanning hierarchy rather than as a zoom gate: first-order rows take `--t-heading`, the rest `--t-body`, so a band of sixteen still has a shape.
 
 ### Apparatus
 
-Fixed to the viewport, drawn as sheet furniture rather than as UI chrome:
+Reduced to the two pieces that still measure something:
 
-- **Titleblock**, bottom right: sheet number, title, projection, revision date.
-- **Status bar**, bottom left: live coordinate readout, zoom factor, active sheet.
-- **Scale bar**, bottom centre: recalculates against real zoom, in survey units.
-- **North arrow**, top left, with the graticule declination tick.
-- **Graticule**, on canvas: ticks at the margins with coordinate labels, interval stepping with zoom.
+- **Top block**, sticky: name plate, the sheet index with the sheet you are reading marked, and search. 56px, hairline rule beneath.
+- **Title block**, at the foot: survey, station count, observations booked and corrected, sheets in the set, and how to make contact.
 
-Cards are avoided as the default affordance. Station detail renders as an annotated callout with a leader line to its plotted point, which is how a real sheet labels a feature, and which also solves the identical-card-grid failure.
+The coordinate readout, scale bar, north arrow and zoom controls are gone with the plane they measured. A fake instrument is worse than no instrument, and an instrument that reports a scroll position as a map scale is a fake one.
+
+Cards are still avoided as the default affordance. A register row is a ruled line of a schedule, not a tile.
 
 ---
 
 ## Motion
 
-Motion is navigation. Nothing fades in merely because it entered the viewport.
+Motion is navigation, and there is now very little navigation to perform.
 
-- **Viewport flights**: interpolated `{x, y, zoom}` with ease-out-quint, 640ms. Zoom interpolates logarithmically, so a flight that also changes scale arcs rather than sliding flat. A timer guarantees the landing: a throttled tab or a headless renderer that starves `requestAnimationFrame` would otherwise strand the viewport halfway.
-- **Direct manipulation is synchronous.** Drag, wheel, pinch, and the keyboard pan and zoom commit in the same tick rather than waiting for a frame. Only flights and pan inertia are frame-driven.
-- **Pan inertia**: velocity carried from pointer release, exponential decay.
-- **LOD transitions**: opacity and 4px translate crossfades at threshold crossings, 180ms, so detail resolves rather than popping.
-- **Station focus**: the glyph's survey ring scales once, 240ms, and the leader line draws via `stroke-dashoffset`.
-- No bounce, no elastic, no spring overshoot. Instruments do not overshoot.
+- **Jumps are instant.** Anchors, the sheet index and the search palette all land by hash navigation, which is what sets `:target` and what makes the browser honour `scroll-margin-top` so a landing clears the sticky header. `scroll-behavior: smooth` is deliberately not set: it is frame-driven, so it does not run at all in a non-compositing renderer, and across a page this tall it is a long decorative ride rather than navigation.
+- **Hover and focus** change colour and border over 140ms. Nothing moves.
+- No bounce, no elastic, no spring overshoot, no scroll-triggered reveals. Instruments do not overshoot, and nothing on the page is hidden until it is scrolled past.
 
-Content is visible by default; transitions only enhance. No reveal is gated on a class-triggered transition, so headless renderers and background tabs still ship a complete page.
+Content is visible by default, so a headless renderer and a background tab both ship a complete page.
 
-`prefers-reduced-motion: reduce`: flights become instant, inertia is disabled, LOD crossfades become instant, the survey ring does not pulse. Nothing becomes unreachable.
+`prefers-reduced-motion: reduce` collapses every remaining transition to nothing. Because no content is revealed by motion, nothing becomes unreachable.
 
 ---
 
@@ -169,15 +161,12 @@ Content is visible by default; transitions only enhance. No reveal is gated on a
 
 | Component | Notes |
 |---|---|
-| `SurveyPlane` | Owns viewport state, input handling, flight animation, hash sync. |
-| `TerrainCanvas` | Marching-squares contours over a scalar field seeded by project data. `aria-hidden`. |
-| `Station` | One project. Semantic `article` with a glyph, label, and LOD-dependent callout. |
-| `Sheet` | A titled region of the plane, semantic `section` with a heading. |
-| `TitleBlock` | Sheet metadata, plan-sheet ruled box. |
-| `StatusBar` | Live readouts on `--panel`. |
-| `ScaleBar` | Recalculating scale against zoom. |
-| `NorthArrow` | Rotates with the (fixed) plane orientation. |
-| `SheetIndex` | Navigation and the screen-reader document outline. |
+| `Survey` | Composition, the sticky index's active sheet, the search palette, hash jumps. |
+| `SheetHeader` | Name plate, sheet index, search. Sticky, 56px. |
+| `SheetFooter` | The title block: survey, counts, contact. |
+| `ProjectRow` | One line of the register: glyph, name, date, kind, blurb, stack, link. |
+| `ControlSheet` / `ActivitiesSheet` / `SectionSheet` / `LegendSheet` / `FieldBookSheet` | The five sheets, each a semantic `section` labelled by its `h2`. |
+| `ToolIndex` | Tools grouped by what they are and weighted by how often they were used. |
 | `SearchPalette` | `/` to open. Native `<dialog>`, so it escapes every stacking context. Matches name, stack, kind, date, and description, ranked by match quality. |
 | `ReadingPanel` | Plain-language key to the activities plot. A `<details>`, open on desktop, collapsed on a phone. |
 | `ToolIndex` | Tools grouped by what they are and weighted by how often they were used. Selecting one filters the plot. |

@@ -11,7 +11,7 @@ const DEFAULT_SPAN = 90;
 function BackLink() {
     return (
         <Link className="record__back" href="/">
-            <span aria-hidden="true">&larr;</span> The Survey
+            <span aria-hidden="true">&larr;</span> Back to the work
         </Link>
     );
 }

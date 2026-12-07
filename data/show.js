@@ -1,69 +1,25 @@
 /**
- * Survey control data.
+ * The show.
  *
- * Every project is a control station on one continuous plane. Position is
- * derived, never authored: `x` from the date, `y` from the band, plus a
- * seeded offset so the plot reads as a survey rather than a spreadsheet.
- *
- * `order` mirrors real triangulation orders and drives label priority, which
- * is how a map decides what to name at a given scale. `kind` drives glyph
- * geometry so the plot stays readable in greyscale.
+ * One night, seven scenes. Every number the page prints is derived from this
+ * file: the running order, the set counts and the rig weights. Nothing is
+ * numbered by hand, so adding a project cannot make a count stale anywhere
+ * else.
  */
 
-export const EPOCH = 2018.5;
-export const HORIZON = 2026.7;
-
-export const BANDS = {
-    tooling: -880,
-    mobile: -430,
-    web: 40,
-    quant: 500,
-    spatial: 940,
-};
+export const FIRST_YEAR = 2018.5;
+export const LAST_YEAR = 2026.92;
 
 export const KINDS = {
     app: { glyph: 'circle', label: 'Mobile application' },
     package: { glyph: 'cross', label: 'Published library' },
     platform: { glyph: 'square', label: 'Web platform' },
     extension: { glyph: 'diamond', label: 'Editor extension' },
+    tool: { glyph: 'chevron', label: 'Developer instrument' },
+    desktop: { glyph: 'triangle', label: 'Desktop application' },
     research: { glyph: 'benchmark', label: 'Applied research' },
     instrument: { glyph: 'triangle', label: 'Market instrument' },
 };
-
-export const SHEETS = [
-    {
-        id: 'control',
-        code: '01',
-        name: 'Control',
-        note: 'Primary station and observer',
-        view: { x: 0, y: 0, zoom: 1 },
-        bounds: { x: -330, y: -300, w: 660, h: 600 },
-    },
-    {
-        id: 'survey',
-        code: '02',
-        name: 'Activities',
-        note: 'Everything built, 2018 to 2026',
-        view: { x: 2740, y: 10, zoom: 0.28 },
-        bounds: { x: 1060, y: -1240, w: 3360, h: 2500 },
-    },
-    {
-        id: 'section',
-        code: '03',
-        name: 'Section',
-        note: 'Where the training came from',
-        view: { x: 0, y: 2050, zoom: 1 },
-        bounds: { x: -330, y: 1700, w: 660, h: 660 },
-    },
-    {
-        id: 'legend',
-        code: '04',
-        name: 'Legend',
-        note: 'Key, tools, and how to reach me',
-        view: { x: -1950, y: 0, zoom: 1 },
-        bounds: { x: -2330, y: -350, w: 660, h: 700 },
-    },
-];
 
 export const OBSERVER = {
     name: 'Aaron Rono',
@@ -71,16 +27,17 @@ export const OBSERVER = {
     role: 'Software Engineer',
     post: 'Mobile Software Engineer, Solutech Limited',
     postLink: 'https://solutech.co.ke',
-    datum: 'Nairobi, Kenya',
+    city: 'Nairobi, Kenya',
     coordinate: { lat: -1.286389, lon: 36.817223 },
     summary:
-        'Trained as a surveyor, working as a software engineer. I read Geomatics and Geospatial Information Systems, then spent eight years shipping mobile applications, web platforms, and instruments for measuring markets.',
+        'A software engineer of eight years: mobile applications in Flutter and Dart, web platforms, systems and developer tooling in Rust and TypeScript, and instruments for measuring markets. Most of what is here exists because the tool for the job did not. The degree behind it is Geomatics and Geospatial Information Systems, which is where the spatial and remote-sensing work comes from.',
     lines: [
         'Mobile engineering at Solutech Limited, principally Flutter and Dart.',
-        'Quantitative work: distribution models, market-cycle mapping, trade analytics.',
+        'Systems and developer tooling in Rust and TypeScript: Android instances, live screen zoom, Flutter code push.',
+        'Quantitative work: distribution models, market-cycle mapping, trade analytics, and a native MetaTrader terminal.',
         'Geospatial and remote-sensing tooling carried over from the degree.',
-        'Away from a keyboard: guitar, audiobooks, and an unreasonable number of hours in games.',
     ],
+    offClock: 'Guitar, audiobooks, and an unreasonable number of hours in games.',
 };
 
 export const CONTACT = {
@@ -98,7 +55,7 @@ export const PROFILE = [
         detail: 'Mobile Software Engineer',
         note: 'Flutter and Dart in production, field-facing logistics and distribution software.',
         from: 2025.17,
-        to: HORIZON,
+        to: LAST_YEAR,
     },
     {
         id: 'fleetsimplify',
@@ -149,13 +106,109 @@ export const PROFILE = [
 
 export const PROJECTS = [
     {
+        id: 'conductor',
+        kind: 'tool',
+        band: 'tooling',
+        name: 'Conductor',
+        date: 'Nov 2026',
+        year: 2026.83,
+        order: 2,
+        link: 'https://github.com/cyenite/conductor',
+        stack: ['TypeScript', 'Claude Code'],
+        blurb: 'Routes each step of a coding task to the cheapest model that will get it right: Haiku scouts, Sonnet builds, Opus designs and takes the hard parts. A live panel reports what each agent cost against running everything on Opus.',
+    },
+    {
+        id: 'openstage',
+        kind: 'desktop',
+        band: 'web',
+        name: 'OpenStage',
+        date: 'Nov 2026',
+        year: 2026.83,
+        order: 1,
+        link: 'https://github.com/cyenite/OpenStage',
+        stack: ['TypeScript', 'React', 'Electron'],
+        blurb: 'Open-source presentation software for churches: lyrics, scripture, backgrounds, lower thirds, and a separate stage display for the people on the platform. Built for East African services, bilingual, on the modest machines they actually run.',
+    },
+    {
+        id: 'openterm',
+        kind: 'instrument',
+        band: 'quant',
+        name: 'OpenTerm',
+        date: 'Oct 2026',
+        year: 2026.75,
+        order: 1,
+        link: 'https://github.com/cyenite/OpenTerm',
+        stack: ['TypeScript', 'Electron', 'Technical analysis'],
+        blurb: 'One native desktop terminal for MetaTrader 5, cTrader, Bybit and Binance accounts on Linux, macOS and Windows, with no Wine and no virtual machine. Pro charts, risk-based orders, a trade copier, prop-firm guards, backtesting and webhook signals.',
+    },
+    {
+        id: 'annex',
+        kind: 'tool',
+        band: 'tooling',
+        name: 'Annex',
+        date: 'Oct 2026',
+        year: 2026.75,
+        order: 1,
+        link: 'https://github.com/cyenite/annex',
+        stack: ['Rust', 'Linux', 'Android'],
+        blurb: 'Android instances for Linux developers, shipped as a single binary. An instance boots in about 20 seconds, freezes and thaws in a fifth of a second, and registers with Android Studio, Flutter and adb as an ordinary device.',
+    },
+    {
+        id: 'closeup',
+        kind: 'tool',
+        band: 'tooling',
+        name: 'Closeup',
+        date: 'Oct 2026',
+        year: 2026.75,
+        order: 1,
+        link: 'https://github.com/cyenite/closeup',
+        stack: ['Rust', 'Linux'],
+        blurb: 'Zooms what the audience sees in a screen share rather than the presenter’s own screen. Digit keys drive the zoom toward the cursor, capture is at native resolution, and a GPU compositor does the upscaling.',
+    },
+    {
+        id: 'shorecat',
+        kind: 'tool',
+        band: 'tooling',
+        name: 'Shorecat',
+        date: 'Oct 2026',
+        year: 2026.75,
+        order: 1,
+        link: 'https://pub.dev/packages/shorecat_code_push',
+        stack: ['Dart', 'Flutter', 'Kotlin', 'Docker'],
+        blurb: 'Self-hosted code push for Flutter: over-the-air Dart updates on the stock engine, patches signed with your own keys, binary deltas, staged rollouts, and automatic rollback when a patch crashes before its first frame.',
+    },
+    {
+        id: 'keyhold',
+        kind: 'platform',
+        band: 'web',
+        name: 'Keyhold',
+        date: 'Oct 2026',
+        year: 2026.75,
+        order: 2,
+        link: 'https://github.com/cyenite/keyhold',
+        stack: ['TypeScript', 'Vue', 'NestJS', 'PostgreSQL', 'Tauri'],
+        blurb: 'Property management back office: units and leases, rent and service-charge billing, arrears, deposits, maintenance, and owner statements. Runs in a browser and as a desktop application.',
+    },
+    {
+        id: 'xbo',
+        kind: 'package',
+        band: 'tooling',
+        name: 'xBO',
+        date: 'Oct 2026',
+        year: 2026.75,
+        order: 2,
+        link: 'https://github.com/cyenite/xBO',
+        stack: ['Vue', 'TypeScript', 'Tauri'],
+        blurb: 'Desktop-style applications for the web and Tauri in Vue 3: windows, menus, a taskbar, a command palette, settings and a component kit, configured in one call.',
+    },
+    {
         id: 'quantcode-newsdesk',
         kind: 'platform',
         band: 'quant',
         name: 'Quantcode Newsdesk',
         date: 'Aug 2026',
         year: 2026.58,
-        order: 1,
+        order: 2,
         link: 'https://quantcode.net/newsdesk',
         stack: ['TypeScript', 'React'],
         blurb: 'Market news desk for the Quantcode platform.',
@@ -167,7 +220,7 @@ export const PROJECTS = [
         name: 'Quantcode Options',
         date: 'Jun 2026',
         year: 2026.42,
-        order: 1,
+        order: 2,
         link: 'https://options.quantcode.net',
         stack: ['TypeScript', 'React'],
         blurb: 'Options analytics for the Quantcode platform.',
@@ -243,6 +296,18 @@ export const PROJECTS = [
         link: 'https://github.com/cyenite/Tonely',
         stack: ['TypeScript', 'React'],
         blurb: 'Interactive music-theory trainer: intervals, scales, and instrument practice built as graded exercises.',
+    },
+    {
+        id: 'habit-hero',
+        kind: 'app',
+        band: 'mobile',
+        name: 'Habit Hero',
+        date: 'Feb 2025',
+        year: 2025.08,
+        order: 2,
+        link: 'https://github.com/cyenite/habit-hero',
+        stack: ['Dart', 'Flutter', 'Firebase'],
+        blurb: 'Habit tracker with flexible scheduling, per-habit reminders, streaks, a statistics dashboard, and an experience and levelling system that makes the streak worth keeping.',
     },
     {
         id: 'tradescribe',
@@ -365,6 +430,18 @@ export const PROJECTS = [
         blurb: 'A smaller surface for GraphQL queries, mutations, and subscriptions in Flutter. Published on pub.dev.',
     },
     {
+        id: 'car-tools',
+        kind: 'app',
+        band: 'mobile',
+        name: 'Car Management Tools',
+        date: 'Nov 2022',
+        year: 2022.83,
+        order: 3,
+        link: 'https://github.com/cyenite/Car-Management-Tools',
+        stack: ['Dart', 'Flutter'],
+        blurb: 'Vehicle inspection and upkeep on a phone: condition checks against a standing list, service history, and the paperwork for each car.',
+    },
+    {
         id: 'royale-gaming',
         kind: 'app',
         band: 'mobile',
@@ -411,6 +488,30 @@ export const PROJECTS = [
         link: 'https://github.com/cyenite/dekut_cu',
         stack: ['Flutter', 'Dart', 'Firebase', 'JavaScript'],
         blurb: 'Campus Christian Union app handling fellowships, bible studies, events, announcements, and offering.',
+    },
+    {
+        id: 'face-attendance',
+        kind: 'research',
+        band: 'spatial',
+        name: 'Face Attendance',
+        date: 'Nov 2019',
+        year: 2019.83,
+        order: 2,
+        link: 'https://github.com/cyenite/Face-Attendance-WPF',
+        stack: ['C#', 'WPF', 'Azure Face API'],
+        blurb: 'Takes a register from the room rather than from a sheet: locates up to sixty-four face frames in a single camera frame and matches them against the enrolled set.',
+    },
+    {
+        id: 'geo-notebooks',
+        kind: 'research',
+        band: 'spatial',
+        name: 'Geo Notebooks',
+        date: 'Oct 2019',
+        year: 2019.75,
+        order: 2,
+        link: 'https://github.com/cyenite/Geo-Notebooks',
+        stack: ['Python', 'Jupyter', 'GIS'],
+        blurb: 'Working notebooks from the geomatics degree: building footprints, constituency boundaries, and feature counts over Kenyan datasets.',
     },
     {
         id: 'gas-monitor',
@@ -521,6 +622,30 @@ export const PROJECTS = [
         blurb: 'Storefront for buying and renting e-books.',
     },
     {
+        id: 'expense-analysis',
+        kind: 'app',
+        band: 'mobile',
+        name: 'Expense Analysis',
+        date: 'Oct 2019',
+        year: 2019.75,
+        order: 3,
+        link: 'https://github.com/cyenite/Kenova-Expense-analyzer',
+        stack: ['C#', 'Xamarin', 'SQLite'],
+        blurb: 'Personal spending tracker with the ledger held locally, so the month adds up without an account or a connection.',
+    },
+    {
+        id: 'flood-graph',
+        kind: 'app',
+        band: 'spatial',
+        name: 'Flood Graph',
+        date: 'Nov 2019',
+        year: 2019.83,
+        order: 3,
+        link: 'https://github.com/cyenite/Flood-Graph',
+        stack: ['Java', 'Android'],
+        blurb: 'Water level against time for the place you are standing in, with daily to yearly statistics and a notification when the level near you moves.',
+    },
+    {
         id: 'kazilink',
         kind: 'app',
         band: 'mobile',
@@ -594,51 +719,38 @@ export const PROJECTS = [
     },
 ];
 
-const SPAN_X = 3180;
-const ORIGIN_X = 1180;
-
-/** Time to plane easting. The survey sheet's horizontal axis is the calendar. */
-export function xForYear(year) {
-    return ORIGIN_X + ((year - EPOCH) / (HORIZON - EPOCH)) * SPAN_X;
-}
-
-export const YEAR_TICKS = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((year) => ({
-    year,
-    x: xForYear(year),
-}));
-
-export const BAND_LABELS = [
+/**
+ * The running order. Declaration order is the order of the night and the only
+ * place it is stated; cue numbers, set numbers and the index all derive from
+ * it, so a set cannot be moved here and stay put somewhere else.
+ */
+export const SETS = [
     {
         id: 'tooling',
-        y: BANDS.tooling,
         name: 'Developer tooling',
-        note: 'extensions, packages',
-        about: 'Editor extensions and published libraries: things other developers install and run inside their own projects.',
+        note: 'tools, packages, extensions',
+        about: 'Things other developers install and run: standalone tools and services of their own, published libraries, and editor extensions.',
     },
     {
         id: 'mobile',
-        y: BANDS.mobile,
         name: 'Mobile apps',
         note: 'Flutter, Android',
         about: 'Phone and tablet applications. The recent ones are Flutter and Dart; the early ones are native Android in Java and Kotlin.',
     },
     {
         id: 'web',
-        y: BANDS.web,
         name: 'Web platforms',
         note: 'Laravel, Vue, React',
-        about: 'Products with their own back end, database, and dashboard, rather than a single page.',
+        about: 'Products with a back end, a database and a dashboard of their own, or a desktop shell of their own, rather than a single page.',
     },
     {
         id: 'quant',
-        y: BANDS.quant,
         name: 'Market instruments',
         note: 'indicators, analytics',
         about: 'Tools for reading price: distribution models, market-cycle maps, position sizing, and trade analytics.',
     },
     {
         id: 'spatial',
-        y: BANDS.spatial,
         name: 'Spatial & hardware',
         note: 'GIS, vision, embedded',
         about: 'Work carried over from the geomatics degree, plus hardware: mapping, remote sensing, machine vision, and microcontrollers.',
@@ -653,17 +765,17 @@ export const TOOL_GROUPS = [
     {
         id: 'languages',
         name: 'Languages',
-        items: ['Dart', 'TypeScript', 'JavaScript', 'Python', 'Kotlin', 'Java', 'C#', 'C++', 'PHP', 'Pine Script'],
+        items: ['Dart', 'TypeScript', 'JavaScript', 'Rust', 'Python', 'Kotlin', 'Java', 'C#', 'C++', 'PHP', 'Pine Script'],
     },
     {
         id: 'frameworks',
         name: 'Frameworks',
-        items: ['Flutter', 'React', 'Vue', 'Laravel', 'Node.js', 'Qt'],
+        items: ['Flutter', 'React', 'Vue', 'Laravel', 'Node.js', 'NestJS', 'Electron', 'Tauri', 'Xamarin', 'WPF', 'Qt'],
     },
     {
         id: 'data',
         name: 'Data & services',
-        items: ['Firebase', 'MongoDB', 'GraphQL', 'OpenAI', 'Gemini'],
+        items: ['Firebase', 'MongoDB', 'PostgreSQL', 'SQLite', 'GraphQL', 'Docker', 'OpenAI', 'Gemini', 'Azure Face API'],
     },
     {
         id: 'spatial',
@@ -673,7 +785,7 @@ export const TOOL_GROUPS = [
     {
         id: 'platforms',
         name: 'Platforms',
-        items: ['Android', 'STM32', 'VS Code API', 'IntelliJ', 'cTrader API', 'MIDI'],
+        items: ['Android', 'Linux', 'STM32', 'Jupyter', 'VS Code API', 'IntelliJ', 'Claude Code', 'cTrader API', 'MIDI'],
     },
     {
         id: 'methods',
@@ -682,98 +794,41 @@ export const TOOL_GROUPS = [
     },
 ];
 
-/** Deterministic offset from a station id, so the plot never reflows between renders. */
-function seededOffset(id, spread) {
-    let h = 2166136261;
-    for (let i = 0; i < id.length; i += 1) {
-        h ^= id.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-    }
-    const unit = ((h >>> 8) % 2000) / 1000 - 1;
-    return unit * spread;
-}
-
 /**
- * Label declutter.
- *
- * Two stations need separating only at the scale where both their labels are
- * on screen, and that scale comes from triangulation order: primaries are named
- * from the overview outward, so they need wide clearance in plane units, while
- * third-order labels only appear close in and need very little. Clearance is
- * therefore derived from each pair's gate rather than fixed, and stations are
- * relaxed apart inside their own band.
+ * The running order: everything newest first, across every discipline. A cue
+ * number is therefore a position in the whole chronology, so it stays the same
+ * whichever lane is being read and a filtered lane shows which slice of the
+ * timeline it owns.
  */
-const GATE_ZOOM = { 1: 0.19, 2: 0.62, 3: 0.98 };
-const LABEL_W = 150;
-const LABEL_H = 18;
-const WIDEST_DX = LABEL_W / GATE_ZOOM[1];
-const BAND_REACH = 210;
+const ORDERED = [...PROJECTS].sort((a, b) => b.year - a.year);
 
-function declutter(stations) {
-    const bands = {};
-    for (const station of stations) {
-        if (!bands[station.band]) bands[station.band] = [];
-        bands[station.band].push(station);
-    }
+export const TRACKS = ORDERED.map((project, index) => ({
+    ...project,
+    index,
+    cue: String(index + 1).padStart(2, '0'),
+    mark: KINDS[project.kind].glyph,
+    kindLabel: KINDS[project.kind].label,
+}));
 
-    for (const members of Object.values(bands)) {
-        members.sort((a, b) => a.x - b.x);
+export const TRACK_BY_ID = Object.fromEntries(TRACKS.map((track) => [track.id, track]));
 
-        for (let pass = 0; pass < 60; pass += 1) {
-            let moved = false;
-
-            for (let i = 0; i < members.length; i += 1) {
-                for (let j = i + 1; j < members.length; j += 1) {
-                    const a = members[i];
-                    const b = members[j];
-                    if (b.x - a.x >= WIDEST_DX) break;
-
-                    const zoom = GATE_ZOOM[Math.max(a.order, b.order)];
-                    if (Math.abs(a.x - b.x) >= LABEL_W / zoom) continue;
-
-                    const gap = b.y - a.y;
-                    const deficit = LABEL_H / zoom - Math.abs(gap);
-                    if (deficit <= 0) continue;
-
-                    const push = (deficit / 2 + 1) * (gap >= 0 ? 1 : -1);
-                    const home = BANDS[a.band];
-                    a.y = Math.max(home - BAND_REACH, Math.min(home + BAND_REACH, a.y - push));
-                    b.y = Math.max(home - BAND_REACH, Math.min(home + BAND_REACH, b.y + push));
-                    moved = true;
-                }
-            }
-
-            if (!moved) break;
-        }
-    }
-
-    return stations;
-}
-
-export const STATIONS = declutter(
-    PROJECTS.map((project, index) => ({
-        ...project,
-        index,
-        glyph: KINDS[project.kind].glyph,
-        kindLabel: KINDS[project.kind].label,
-        x: ORIGIN_X + ((project.year - EPOCH) / (HORIZON - EPOCH)) * SPAN_X + seededOffset(project.id, 58),
-        y: BANDS[project.band] + seededOffset(`${project.id}-y`, 186),
-    }))
-).sort((a, b) => a.index - b.index);
-
-export const STATION_BY_ID = Object.fromEntries(STATIONS.map((s) => [s.id, s]));
-
-export const TOOL_COUNTS = STATIONS.reduce((counts, station) => {
-    for (const tool of station.stack) counts[tool] = (counts[tool] ?? 0) + 1;
+export const TOOL_COUNTS = TRACKS.reduce((counts, track) => {
+    for (const tool of track.stack) counts[tool] = (counts[tool] ?? 0) + 1;
     return counts;
 }, {});
 
-export const BAND_COUNTS = STATIONS.reduce((counts, station) => {
-    counts[station.band] = (counts[station.band] ?? 0) + 1;
+export const SET_COUNTS = TRACKS.reduce((counts, track) => {
+    counts[track.band] = (counts[track.band] ?? 0) + 1;
     return counts;
 }, {});
 
-export const TOOL_INDEX = TOOL_GROUPS.map((group) => ({
+export const SETLIST = SETS.map((set, index) => ({
+    ...set,
+    number: String(index + 1).padStart(2, '0'),
+    tracks: TRACKS.filter((track) => track.band === set.id),
+}));
+
+export const RIG = TOOL_GROUPS.map((group) => ({
     ...group,
     items: group.items
         .map((name) => ({ name, count: TOOL_COUNTS[name] ?? 0 }))
