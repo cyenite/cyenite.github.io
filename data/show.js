@@ -41,7 +41,7 @@ export const OBSERVER = {
 };
 
 export const CONTACT = {
-    email: 'aaronokip@gmail.com',
+    email: 'aaronrono42@gmail.com',
     github: 'https://github.com/cyenite',
     linkedin: 'https://www.linkedin.com/in/aaronkip/',
     resume: './files/cyenite-resume.pdf',
@@ -114,6 +114,7 @@ export const PROJECTS = [
         year: 2026.83,
         order: 2,
         link: 'https://github.com/cyenite/conductor',
+        shot: { src: './images/shots/conductor.svg', isTall: true },
         stack: ['TypeScript', 'Claude Code'],
         blurb: 'Routes each step of a coding task to the cheapest model that will get it right: Haiku scouts, Sonnet builds, Opus designs and takes the hard parts. A live panel reports what each agent cost against running everything on Opus.',
     },
@@ -138,6 +139,7 @@ export const PROJECTS = [
         year: 2026.75,
         order: 1,
         link: 'https://github.com/cyenite/OpenTerm',
+        shot: { src: './images/shots/openterm.webp' },
         stack: ['TypeScript', 'Electron', 'Technical analysis'],
         blurb: 'One native desktop terminal for MetaTrader 5, cTrader, Bybit and Binance accounts on Linux, macOS and Windows, with no Wine and no virtual machine. Pro charts, risk-based orders, a trade copier, prop-firm guards, backtesting and webhook signals.',
     },
@@ -162,6 +164,7 @@ export const PROJECTS = [
         year: 2026.75,
         order: 1,
         link: 'https://github.com/cyenite/closeup',
+        shot: { src: './images/shots/closeup.webp' },
         stack: ['Rust', 'Linux'],
         blurb: 'Zooms what the audience sees in a screen share rather than the presenter’s own screen. Digit keys drive the zoom toward the cursor, capture is at native resolution, and a GPU compositor does the upscaling.',
     },
@@ -198,6 +201,7 @@ export const PROJECTS = [
         year: 2026.75,
         order: 2,
         link: 'https://github.com/cyenite/xBO',
+        shot: { src: './images/shots/xbo.webp' },
         stack: ['Vue', 'TypeScript', 'Tauri'],
         blurb: 'Desktop-style applications for the web and Tauri in Vue 3: windows, menus, a taskbar, a command palette, settings and a component kit, configured in one call.',
     },
@@ -210,6 +214,7 @@ export const PROJECTS = [
         year: 2026.58,
         order: 2,
         link: 'https://quantcode.net/newsdesk',
+        shot: { src: './images/shots/quantcode-newsdesk.jpg' },
         stack: ['TypeScript', 'React'],
         blurb: 'Market news desk for the Quantcode platform.',
     },
@@ -306,6 +311,7 @@ export const PROJECTS = [
         year: 2025.08,
         order: 2,
         link: 'https://github.com/cyenite/habit-hero',
+        shot: { src: './images/shots/habit-hero.webp', isTall: true },
         stack: ['Dart', 'Flutter', 'Firebase'],
         blurb: 'Habit tracker with flexible scheduling, per-habit reminders, streaks, a statistics dashboard, and an experience and levelling system that makes the streak worth keeping.',
     },
@@ -318,6 +324,7 @@ export const PROJECTS = [
         year: 2024.92,
         order: 1,
         link: 'https://tradescribe.io',
+        shot: { src: './images/shots/tradescribe.jpg' },
         stack: ['JavaScript', 'Python', 'React', 'Node.js', 'MongoDB'],
         blurb: 'Trade journalling and performance analytics for discretionary traders, with a copier for MT4 and MT5 accounts and tooling for running a trading community.',
     },
@@ -329,7 +336,7 @@ export const PROJECTS = [
         date: 'Oct 2024',
         year: 2024.75,
         order: 2,
-        link: 'https://imagetools.xyz',
+        link: '',
         stack: ['JavaScript', 'React', 'Node.js', 'Python'],
         blurb: 'Browser image pipeline: resizing, compression, format conversion, and EXIF extraction without an upload round trip.',
     },
@@ -438,6 +445,7 @@ export const PROJECTS = [
         year: 2022.83,
         order: 3,
         link: 'https://github.com/cyenite/Car-Management-Tools',
+        shot: { src: './images/shots/car-tools.webp', isTall: true },
         stack: ['Dart', 'Flutter'],
         blurb: 'Vehicle inspection and upkeep on a phone: condition checks against a standing list, service history, and the paperwork for each car.',
     },
@@ -546,6 +554,7 @@ export const PROJECTS = [
         year: 2021.33,
         order: 3,
         link: 'https://github.com/cyenite/EV-Stations',
+        shot: { src: './images/shots/ev-stations.webp', isTall: true },
         stack: ['Dart', 'Flutter'],
         blurb: 'Interface study for locating electric-vehicle charging points by range and connector type.',
     },
@@ -630,6 +639,7 @@ export const PROJECTS = [
         year: 2019.75,
         order: 3,
         link: 'https://github.com/cyenite/Kenova-Expense-analyzer',
+        shot: { src: './images/shots/expense-analysis.webp', isTall: true },
         stack: ['C#', 'Xamarin', 'SQLite'],
         blurb: 'Personal spending tracker with the ledger held locally, so the month adds up without an account or a connection.',
     },
@@ -721,8 +731,8 @@ export const PROJECTS = [
 
 /**
  * The running order. Declaration order is the order of the night and the only
- * place it is stated; cue numbers, set numbers and the index all derive from
- * it, so a set cannot be moved here and stay put somewhere else.
+ * place it is stated; set numbers and the index both derive from it, so a set
+ * cannot be moved here and stay put somewhere else.
  */
 export const SETS = [
     {
@@ -795,17 +805,16 @@ export const TOOL_GROUPS = [
 ];
 
 /**
- * The running order: everything newest first, across every discipline. A cue
- * number is therefore a position in the whole chronology, so it stays the same
- * whichever lane is being read and a filtered lane shows which slice of the
- * timeline it owns.
+ * The running order: everything newest first, across every discipline, so a
+ * filtered lane shows its own slice of the same timeline. The grid packs
+ * densely to avoid holes, so a card's position is not its place in this order
+ * and nothing on a card claims otherwise.
  */
 const ORDERED = [...PROJECTS].sort((a, b) => b.year - a.year);
 
 export const TRACKS = ORDERED.map((project, index) => ({
     ...project,
     index,
-    cue: String(index + 1).padStart(2, '0'),
     mark: KINDS[project.kind].glyph,
     kindLabel: KINDS[project.kind].label,
 }));

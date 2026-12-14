@@ -1,51 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { Arrow, Github, Linkedin, Mail, Spark } from './marks';
 import { Card, Rise } from './kit';
 import { CONTACT, OBSERVER, TRACKS } from '../../data/show';
 
-const DONE_AT = 0.82;
-const GRIP = 46;
-const PAD = 10;
+const DONE_AT = 85;
 
 export default function Closing() {
-    const dragRef = useRef(false);
-    const trackRef = useRef(null);
     const [slid, setSlid] = useState(0);
     const [isDone, setDone] = useState(false);
 
-    useEffect(() => {
-        if (!slid || isDone) return undefined;
+    const settle = (event) => {
+        if (Number(event.target.value) < DONE_AT) {
+            setSlid(0);
+            return;
+        }
 
-        const move = (event) => {
-            const track = trackRef.current;
-            if (!track) return;
-
-            const box = track.getBoundingClientRect();
-            const span = Math.max(1, box.width - GRIP - PAD);
-            const next = Math.min(1, Math.max(0, (event.clientX - box.left - PAD / 2 - GRIP / 2) / span));
-
-            dragRef.current = true;
-
-            if (next >= DONE_AT) {
-                setDone(true);
-                setSlid(1);
-                return;
-            }
-
-            setSlid(next);
-        };
-
-        const drop = () => setSlid(0);
-
-        window.addEventListener('pointermove', move);
-        window.addEventListener('pointerup', drop);
-
-        return () => {
-            window.removeEventListener('pointermove', move);
-            window.removeEventListener('pointerup', drop);
-        };
-    }, [slid, isDone]);
+        setDone(true);
+        window.location.href = `mailto:${CONTACT.email}`;
+    };
 
     return (
         <Rise as="section" className="close" id="contact">
@@ -76,47 +49,39 @@ export default function Closing() {
                         <span>something measured.</span>
                     </h2>
 
-                    <div
-                        className={`slide${isDone ? ' is-done' : ''}`}
-                        ref={trackRef}
-                        onPointerDown={(event) => {
-                            if (isDone || !event.target.closest('.slide__grip')) return;
-                            dragRef.current = false;
-                            setSlid(0.001);
-                        }}
-                    >
-                        <span
-                            className="slide__fill"
-                            style={{ transform: `scaleX(${isDone ? 1 : slid})` }}
-                        />
-
+                    <div className={`slide${isDone ? ' is-done' : ''}`}>
                         {isDone ? (
-                            <a className="slide__grip" href={`mailto:${CONTACT.email}`} aria-label="Send me an email">
-                                <Mail size={18} />
+                            <a className="slide__sent" href={`mailto:${CONTACT.email}`}>
+                                <span className="slide__grip">
+                                    <Mail size={18} />
+                                </span>
+                                <b>Say hello</b>
                             </a>
                         ) : (
-                            <button
-                                type="button"
-                                className="slide__grip"
-                                style={{ marginLeft: `calc(${slid * 100}% - ${slid * GRIP}px)` }}
-                                onClick={() => {
-                                    if (!dragRef.current) setDone(true);
-                                }}
-                                aria-label="Reveal my email address"
-                            >
-                                <Arrow size={17} />
-                            </button>
+                            <>
+                                <span
+                                    className="slide__fill"
+                                    style={{ transform: `scaleX(${slid / 100})` }}
+                                />
+                                <span className="slide__label">
+                                    slide to <b>say hello</b>
+                                </span>
+                                <input
+                                    type="range"
+                                    className="slide__range"
+                                    min="0"
+                                    max="100"
+                                    step="1"
+                                    value={slid}
+                                    onChange={(event) => setSlid(Number(event.target.value))}
+                                    onPointerUp={settle}
+                                    onPointerCancel={settle}
+                                    onKeyUp={settle}
+                                    onBlur={settle}
+                                    aria-label="Slide to open an email to me"
+                                />
+                            </>
                         )}
-
-                        <span className="slide__label">
-                            {isDone ? (
-                                <b>{CONTACT.email}</b>
-                            ) : (
-                                <>
-                                    slide to reveal <b>my email</b>
-                                </>
-                            )}
-                        </span>
                     </div>
                 </div>
             </Card>

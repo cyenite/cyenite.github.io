@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="790" viewBox="0 0 520 790"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><svg x="0" y="0" width="520" height="152" viewBox="0 0 520 152"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><rect class="card" x="0.5" y="0.5" width="519" height="151" rx="14"/>
+<circle cx="20" cy="22" r="4" fill="#15803d" class="live"/>
+<text class="mut" x="30" y="26" font-size="11" font-weight="650" letter-spacing="1.4">CONDUCTOR</text>
+<text class="mut" x="504" y="26" font-size="11.5" text-anchor="end">1 working · 2m 31s</text>
+<text class="txt" x="16" y="50" font-size="13.5" font-weight="500">Add rate limiting to the login and password-reset endpoints</text>
+<text class="txt" x="16" y="88" font-size="30" font-weight="650" letter-spacing="-0.5">$0.68</text>
+<text class="faint" x="110.00000000000001" y="88" font-size="11.5">API-equivalent · 760k tokens</text>
+<text class="good" x="504" y="74" font-size="15" font-weight="650" text-anchor="end">saved 48%</text>
+<text class="mut" x="504" y="90" font-size="11.5" text-anchor="end">vs $1.31 all-Opus</text>
+<clipPath id="bar"><rect x="16" y="104" width="488" height="10" rx="5"/></clipPath>
+<pattern id="saved" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="track" width="5" height="5"/><rect width="2" height="5" class="good" fill-opacity=".35"/></pattern>
+<g clip-path="url(#bar)"><rect fill="url(#saved)" x="16" y="104" width="488" height="10"/><rect x="16.0" y="104" width="5.3" height="10" fill="#0EA5A4"/><rect x="23.3" y="104" width="44.8" height="10" fill="#6D6AE8"/><rect x="70.1" y="104" width="205.4" height="10" fill="#8A8F98"/></g>
+<circle cx="20" cy="134" r="4" fill="#0EA5A4"/><text class="mut" x="28" y="138" font-size="11.5">Haiku $0.014</text><circle cx="123.28" cy="134" r="4" fill="#6D6AE8"/><text class="mut" x="131.28" y="138" font-size="11.5">Sonnet $0.12</text><circle cx="226.56" cy="134" r="4" fill="#8A8F98"/><text class="mut" x="234.56" y="138" font-size="11.5">Lead $0.55</text></svg>
+<svg x="0" y="160" width="520" height="188" viewBox="0 0 520 188"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><text class="mut" x="16" y="16" font-size="11" font-weight="650" letter-spacing="1.4">SCORE</text>
+<text class="faint" x="504" y="16" font-size="11" text-anchor="end">each dot is one model call</text>
+<line class="grid" x1="120.0" y1="26" x2="120.0" y2="166" stroke-width="1"/><text class="faint" x="120.0" y="180" font-size="10.5" text-anchor="middle">0</text><line class="grid" x1="272.6" y1="26" x2="272.6" y2="166" stroke-width="1"/><text class="faint" x="272.6" y="180" font-size="10.5" text-anchor="middle">1m</text><line class="grid" x1="425.2" y1="26" x2="425.2" y2="166" stroke-width="1"/><text class="faint" x="425.2" y="180" font-size="10.5" text-anchor="middle">2m</text><g transform="translate(16 32) scale(0.9375)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.3" fill="none"/><path d="M10.2 10.2L14 14" fill="none"/><circle cx="7" cy="7" r="1.3" stroke="none"/></g><text class="txt" x="38" y="44" font-size="12">scout<tspan class="warn" font-weight="650"></tspan></text><rect x="130.2" y="34" width="43.2" height="12" rx="6" fill="#0EA5A4" class=""/><circle cx="135.6" cy="40" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="146.4" cy="40" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="157.2" cy="40" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="168.0" cy="40" r="1.6" fill="#fff" fill-opacity=".85"/><g transform="translate(16 58) scale(0.9375)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.3" fill="none"/><path d="M10.2 10.2L14 14" fill="none"/><circle cx="7" cy="7" r="1.3" stroke="none"/></g><text class="txt" x="38" y="70" font-size="12">scout<tspan class="warn" font-weight="650"></tspan></text><rect x="130.2" y="60" width="50.9" height="12" rx="6" fill="#0EA5A4" class=""/><circle cx="135.3" cy="66" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="145.4" cy="66" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="155.6" cy="66" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="165.8" cy="66" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="175.9" cy="66" r="1.6" fill="#fff" fill-opacity=".85"/><g transform="translate(16 84) scale(0.9375)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.3" fill="none"/><path d="M10.2 10.2L14 14" fill="none"/><circle cx="7" cy="7" r="1.3" stroke="none"/></g><text class="txt" x="38" y="96" font-size="12">scout<tspan class="warn" font-weight="650"></tspan></text><rect x="130.2" y="86" width="33.1" height="12" rx="6" fill="#0EA5A4" class=""/><circle cx="135.7" cy="92" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="146.7" cy="92" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="157.7" cy="92" r="1.6" fill="#fff" fill-opacity=".85"/><g transform="translate(16 110) scale(0.9375)" stroke="#6D6AE8" fill="#6D6AE8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8.5" width="5.2" height="5" rx="1.2" fill="none"/><rect x="8.8" y="8.5" width="5.2" height="5" rx="1.2" fill="none"/><rect x="5.4" y="2.5" width="5.2" height="5" rx="1.2" fill="none"/></g><text class="txt" x="38" y="122" font-size="12">builder<tspan class="warn" font-weight="650"></tspan></text><rect x="216.6" y="112" width="147.5" height="12" rx="6" fill="#6D6AE8" class=""/><circle cx="228.9" cy="118" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="253.5" cy="118" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="278.1" cy="118" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="302.7" cy="118" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="327.3" cy="118" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="351.8" cy="118" r="1.6" fill="#fff" fill-opacity=".85"/><g transform="translate(16 136) scale(0.9375)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4l4 4-4 4M8.5 4l4 4-4 4" fill="none"/></g><text class="txt" x="38" y="148" font-size="12">runner<tspan class="warn" font-weight="650"></tspan></text><rect x="404.8" y="138" width="99.2" height="12" rx="6" fill="#0EA5A4" class="glow"/><circle cx="422.6" cy="144" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="458.2" cy="144" r="1.6" fill="#fff" fill-opacity=".85"/><circle cx="504.0" cy="144" r="4" fill="#0EA5A4" class="live"/></svg>
+<text class="mut" x="2" y="372" font-size="11" font-weight="650" letter-spacing="1.2">RUNNING · 1</text>
+<svg x="0" y="378" width="520" height="70" viewBox="0 0 520 70"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><rect class="card" x="0.5" y="0.5" width="519" height="69" rx="12"/>
+<rect x="16" y="17" width="36" height="36" rx="10" fill="#0EA5A4" fill-opacity=".14"/>
+<g transform="translate(25 26) scale(1.125)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4l4 4-4 4M8.5 4l4 4-4 4" fill="none"/></g>
+<circle cx="47" cy="47" r="6.5" fill="#0EA5A4" class="ring live" stroke-width="2.5"/>
+<text class="txt" x="66" y="31" font-size="13.5" font-weight="600">Run the full test suite</text>
+<text class="mut" x="66" y="50" font-size="11.5">runner · <tspan fill="#0EA5A4" font-weight="600">Haiku 5.5 · medium</tspan></text>
+<text class="txt" x="504" y="31" font-size="13.5" font-weight="650" text-anchor="end">$0.0045</text>
+<text class="mut" x="504" y="50" font-size="11.5" text-anchor="end">41k tok · 39s</text>
+<clipPath id="ca5"><rect x="0.5" y="0.5" width="519" height="69" rx="12"/></clipPath>
+<g clip-path="url(#ca5)"><rect class="sweep" x="0" y="67" width="120" height="3" fill="#0EA5A4" opacity=".9"/></g></svg>
+<text class="mut" x="2" y="472" font-size="11" font-weight="650" letter-spacing="1.2">FINISHED · 4</text>
+<svg x="0" y="478" width="520" height="70" viewBox="0 0 520 70"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><rect class="card" x="0.5" y="0.5" width="519" height="69" rx="12"/>
+<rect x="16" y="17" width="36" height="36" rx="10" fill="#6D6AE8" fill-opacity=".14"/>
+<g transform="translate(25 26) scale(1.125)" stroke="#6D6AE8" fill="#6D6AE8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8.5" width="5.2" height="5" rx="1.2" fill="none"/><rect x="8.8" y="8.5" width="5.2" height="5" rx="1.2" fill="none"/><rect x="5.4" y="2.5" width="5.2" height="5" rx="1.2" fill="none"/></g>
+<circle cx="47" cy="47" r="6.5" fill="#16a34a" class="ring" stroke-width="2.5"/><path d="M44.2 47.1l1.9 1.9 3.6-3.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="txt" x="66" y="31" font-size="13.5" font-weight="600">Rate-limit tests for login and reset</text>
+<text class="mut" x="66" y="50" font-size="11.5">builder · <tspan fill="#6D6AE8" font-weight="600">Sonnet 5.5 · high</tspan></text>
+<text class="txt" x="504" y="31" font-size="13.5" font-weight="650" text-anchor="end">$0.12</text>
+<text class="mut" x="504" y="50" font-size="11.5" text-anchor="end">58k tok · 58s</text>
+</svg>
+<svg x="0" y="556" width="520" height="70" viewBox="0 0 520 70"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><rect class="card" x="0.5" y="0.5" width="519" height="69" rx="12"/>
+<rect x="16" y="17" width="36" height="36" rx="10" fill="#0EA5A4" fill-opacity=".14"/>
+<g transform="translate(25 26) scale(1.125)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.3" fill="none"/><path d="M10.2 10.2L14 14" fill="none"/><circle cx="7" cy="7" r="1.3" stroke="none"/></g>
+<circle cx="47" cy="47" r="6.5" fill="#16a34a" class="ring" stroke-width="2.5"/><path d="M44.2 47.1l1.9 1.9 3.6-3.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="txt" x="66" y="31" font-size="13.5" font-weight="600">List the auth tests and fixtures</text>
+<text class="mut" x="66" y="50" font-size="11.5">scout · <tspan fill="#0EA5A4" font-weight="600">Haiku 5.5 · low</tspan></text>
+<text class="txt" x="504" y="31" font-size="13.5" font-weight="650" text-anchor="end">$0.0025</text>
+<text class="mut" x="504" y="50" font-size="11.5" text-anchor="end">22k tok · 13s</text>
+</svg>
+<svg x="0" y="634" width="520" height="70" viewBox="0 0 520 70"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><rect class="card" x="0.5" y="0.5" width="519" height="69" rx="12"/>
+<rect x="16" y="17" width="36" height="36" rx="10" fill="#0EA5A4" fill-opacity=".14"/>
+<g transform="translate(25 26) scale(1.125)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.3" fill="none"/><path d="M10.2 10.2L14 14" fill="none"/><circle cx="7" cy="7" r="1.3" stroke="none"/></g>
+<circle cx="47" cy="47" r="6.5" fill="#16a34a" class="ring" stroke-width="2.5"/><path d="M44.2 47.1l1.9 1.9 3.6-3.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="txt" x="66" y="31" font-size="13.5" font-weight="600">Find how other endpoints are throttled</text>
+<text class="mut" x="66" y="50" font-size="11.5">scout · <tspan fill="#0EA5A4" font-weight="600">Haiku 5.5 · low</tspan></text>
+<text class="txt" x="504" y="31" font-size="13.5" font-weight="650" text-anchor="end">$0.0039</text>
+<text class="mut" x="504" y="50" font-size="11.5" text-anchor="end">36k tok · 20s</text>
+</svg>
+<svg x="0" y="712" width="520" height="70" viewBox="0 0 520 70"><style>
+.txt{fill:#1d1d1f}.mut{fill:#6e6e73}.faint{fill:#a1a1a6}.card{fill:#f7f6f3;stroke:#e8e6e1}
+.track{fill:#ebe9e4}.grid{stroke:#ebe9e4}.good{fill:#15803d}.bad{fill:#dc2626}.warn{fill:#b45309}.ring{stroke:#f7f6f3}
+.txt{fill:#f2f2f0}.mut{fill:#a1a1a6}.faint{fill:#6e6e73}.card{fill:#1f1f21;stroke:#2c2c2f}
+.track{fill:#2c2c2f}.grid{stroke:#2c2c2f}.good{fill:#4ade80}.bad{fill:#f87171}.warn{fill:#fbbf24}.ring{stroke:#1f1f21}
+.live{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.sweep{animation:sweep 1.6s linear infinite}@keyframes sweep{from{transform:translateX(-120px)}to{transform:translateX(100%)}}
+.glow{animation:glow 1.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){.live,.sweep,.glow{animation:none}}
+text{font-family:ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-variant-numeric:tabular-nums}
+</style><rect class="card" x="0.5" y="0.5" width="519" height="69" rx="12"/>
+<rect x="16" y="17" width="36" height="36" rx="10" fill="#0EA5A4" fill-opacity=".14"/>
+<g transform="translate(25 26) scale(1.125)" stroke="#0EA5A4" fill="#0EA5A4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.3" fill="none"/><path d="M10.2 10.2L14 14" fill="none"/><circle cx="7" cy="7" r="1.3" stroke="none"/></g>
+<circle cx="47" cy="47" r="6.5" fill="#16a34a" class="ring" stroke-width="2.5"/><path d="M44.2 47.1l1.9 1.9 3.6-3.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="txt" x="66" y="31" font-size="13.5" font-weight="600">Find the login handlers and middleware</text>
+<text class="mut" x="66" y="50" font-size="11.5">scout · <tspan fill="#0EA5A4" font-weight="600">Haiku 5.5 · low</tspan></text>
+<text class="txt" x="504" y="31" font-size="13.5" font-weight="650" text-anchor="end">$0.0034</text>
+<text class="mut" x="504" y="50" font-size="11.5" text-anchor="end">31k tok · 17s</text>
+</svg></svg>

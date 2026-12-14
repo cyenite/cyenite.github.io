@@ -1,8 +1,6 @@
 import { Band, Card, Rise } from './kit';
 import { RIG, TRACKS } from '../../data/show';
 
-const LOUD = 6;
-
 export default function Rig() {
     return (
         <Band
@@ -19,8 +17,8 @@ export default function Rig() {
                             <span className="readout">{String(group.items.length).padStart(2, '0')}</span>
                         </h3>
                         <ul className="rig__items">
-                            {group.items.map((item) => (
-                                <li className={`tool${item.count >= LOUD ? ' tool--top' : ''}`} key={item.name}>
+                            {group.items.map((item, index) => (
+                                <li className={`tool${index === 0 ? ' tool--top' : ''}`} key={item.name}>
                                     {item.name}
                                     <span className="tool__n">{item.count}</span>
                                 </li>

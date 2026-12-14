@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 
 import { Arrow, KindMark, Plus } from './marks';
-import { Band, Card, Rise } from './kit';
+import { Band, Card, Reveal, Rise } from './kit';
 import { SETLIST, TRACKS } from '../../data/show';
 
 const PAGE = 12;
@@ -51,22 +51,27 @@ export default function Work() {
                 ))}
             </Rise>
 
-            <div className="works">
-                {picked.slice(0, shown).map((track) => (
+            <Reveal className="works">
+                {picked.slice(0, shown).map((track, index) => (
                     <Card
                         key={track.id}
+                        style={{ '--i': index % 3 }}
                         as={track.link ? 'a' : 'article'}
                         href={track.link || undefined}
                         target={track.link ? '_blank' : undefined}
                         rel={track.link ? 'noreferrer' : undefined}
-                        className={`work${track.link ? ' card--link' : ''}${track.order === 1 ? ' work--loud' : ''}`}
+                        className={`work${track.link ? ' card--link' : ''}${
+                            track.order === 1 ? ' work--loud' : ''
+                        }${track.shot ? ' work--shot' : ''}${
+                            track.shot && !track.shot.isTall ? ' work--wide' : ''
+                        }${track.shot && track.shot.isTall ? ' work--tall' : ''}`}
                     >
                         <div className="work__head">
                             <p className="work__cue">
-                                <span className="work__glyph">
+                                <span className="work__glyph" title={track.kindLabel}>
                                     <KindMark glyph={track.mark} />
                                 </span>
-                                {track.cue} · {track.date}
+                                {track.date}
                             </p>
                             {track.link ? (
                                 <span className="work__arrow">
@@ -74,6 +79,12 @@ export default function Work() {
                                 </span>
                             ) : null}
                         </div>
+
+                        {track.shot ? (
+                            <figure className="work__shot">
+                                <img src={track.shot.src} alt={`${track.name} in use`} loading="lazy" />
+                            </figure>
+                        ) : null}
 
                         <h3 className="work__name">{track.name}</h3>
                         <p className="work__blurb">{track.blurb}</p>
@@ -87,7 +98,7 @@ export default function Work() {
                         </ul>
                     </Card>
                 ))}
-            </div>
+            </Reveal>
 
             {rest > 0 ? (
                 <div style={{ display: 'flex', justifyContent: 'center', marginTop: 20 }}>
