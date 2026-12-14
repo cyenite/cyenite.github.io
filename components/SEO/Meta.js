@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-import { TRACKS } from '../../data/show';
+import { CONTACT, TRACKS } from '../../data/show';
 
 const TITLE = 'Aaron Rono - Benchmark';
 const DESCRIPTION =
@@ -51,8 +51,8 @@ export default function Meta({ title = TITLE, description = DESCRIPTION, path = 
                             '@type': 'CollegeOrUniversity',
                             name: 'Dedan Kimathi University of Technology',
                         },
-                        email: 'mailto:aaronokip@gmail.com',
-                        sameAs: ['https://github.com/cyenite', 'https://www.linkedin.com/in/aaronkip/'],
+                        email: `mailto:${CONTACT.email}`,
+                        sameAs: [CONTACT.github, CONTACT.linkedin],
                     }),
                 }}
             />

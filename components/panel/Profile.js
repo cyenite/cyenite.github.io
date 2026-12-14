@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { Card, Rise } from './kit';
 import { FIRST_YEAR, LAST_YEAR, SETS, TRACKS } from '../../data/show';
@@ -15,6 +15,8 @@ const YEARS = Array.from(
 
 const atYear = (year) => ((year - FIRST_YEAR) / SPAN) * 1000;
 
+const bandName = (band) => SETS.find((set) => set.id === band)?.name ?? '';
+
 const STATIONS = TRACKS.map((track) => ({
     id: track.id,
     name: track.name,
@@ -26,20 +28,42 @@ const STATIONS = TRACKS.map((track) => ({
 }));
 
 export default function Profile() {
+    const marks = useRef([]);
     const [held, setHeld] = useState(null);
+    const [cursor, setCursor] = useState(0);
+
+    const step = (to) => {
+        const next = Math.min(STATIONS.length - 1, Math.max(0, to));
+        setCursor(next);
+        marks.current[next]?.focus();
+    };
+
+    const onKeyDown = (event) => {
+        const moves = {
+            ArrowLeft: cursor - 1,
+            ArrowRight: cursor + 1,
+            Home: 0,
+            End: STATIONS.length - 1,
+        };
+
+        if (!(event.key in moves)) return;
+
+        event.preventDefault();
+        step(moves[event.key]);
+    };
 
     return (
         <Rise>
             <Card className="profile">
                 <div className="profile__head">
                     <p className="card__eyebrow">Levelling run · {TRACKS.length} stations · 2018 to 2026</p>
-                    <p className="readout profile__held">
+                    <p className="readout profile__held" aria-live="polite">
                         {held ? (
                             <>
-                                <b>{held.name}</b> · {held.date} · {SETS.find((set) => set.id === held.band)?.name}
+                                <b>{held.name}</b> · {held.date} · {bandName(held.band)}
                             </>
                         ) : (
-                            'hover a station'
+                            'hover, tap or arrow through the run'
                         )}
                     </p>
                 </div>
@@ -48,27 +72,36 @@ export default function Profile() {
                     className="profile__plot"
                     viewBox={`0 0 1000 ${BASE + 18}`}
                     preserveAspectRatio="none"
-                    role="img"
                     aria-label={`A levelling profile of ${TRACKS.length} projects between 2018 and 2026, taller marks for the headline work.`}
                 >
-                    <g className="profile__grid">
+                    <g className="profile__grid" aria-hidden="true">
                         {YEARS.map((year) => (
                             <line key={year} x1={atYear(year)} x2={atYear(year)} y1="6" y2={BASE} />
                         ))}
                         <line x1="0" x2="1000" y1={BASE} y2={BASE} className="profile__datum" />
                     </g>
 
-                    <g className="profile__marks">
-                        {STATIONS.map((station) => (
+                    <g className="profile__marks" role="group" onKeyDown={onKeyDown}>
+                        {STATIONS.map((station, index) => (
                             <g
                                 key={station.id}
+                                ref={(node) => {
+                                    marks.current[index] = node;
+                                }}
                                 className={`profile__mark${station.lead ? ' is-lead' : ''}${
                                     held?.id === station.id ? ' is-held' : ''
                                 }`}
+                                role="button"
+                                tabIndex={index === cursor ? 0 : -1}
+                                aria-label={`${station.name}, ${station.date}, ${bandName(station.band)}`}
                                 onPointerEnter={() => setHeld(station)}
                                 onPointerLeave={() => setHeld(null)}
+                                onFocus={() => {
+                                    setCursor(index);
+                                    setHeld(station);
+                                }}
+                                onBlur={() => setHeld(null)}
                             >
-                                <title>{`${station.name} · ${station.date}`}</title>
                                 <rect
                                     className="profile__hit"
                                     x={station.x - HIT / 2}
@@ -89,13 +122,19 @@ export default function Profile() {
                     </g>
                 </svg>
 
-                <ul className="profile__scale">
+                <ul className="profile__scale" aria-hidden="true">
                     {YEARS.map((year) => (
                         <li key={year} style={{ left: `${(atYear(year) / 1000) * 100}%` }}>
                             {String(year).slice(2)}
                         </li>
                     ))}
                 </ul>
+
+                <p className="profile__legend">
+                    <span className="profile__swatch" aria-hidden="true" />
+                    Taller marks are bigger builds, lit marks are the headline work, and the numbers along the
+                    base are years.
+                </p>
             </Card>
         </Rise>
     );

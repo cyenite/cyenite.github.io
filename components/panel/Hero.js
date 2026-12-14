@@ -34,7 +34,7 @@ const GATES = [
 ];
 
 export default function Hero() {
-    const place = `${Math.abs(OBSERVER.coordinate.lat).toFixed(4)}° S  ${Math.abs(OBSERVER.coordinate.lon).toFixed(4)}° E`;
+    const place = `${OBSERVER.city} · ${Math.abs(OBSERVER.coordinate.lat).toFixed(4)}° S  ${Math.abs(OBSERVER.coordinate.lon).toFixed(4)}° E`;
 
     return (
         <header id="top">
