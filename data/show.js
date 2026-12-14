@@ -28,7 +28,6 @@ export const OBSERVER = {
     post: 'Mobile Software Engineer, Solutech Limited',
     postLink: 'https://solutech.co.ke',
     city: 'Nairobi, Kenya',
-    coordinate: { lat: -1.286389, lon: 36.817223 },
     summary:
         'A software engineer of eight years: mobile applications in Flutter and Dart, web platforms, systems and developer tooling in Rust and TypeScript, and instruments for measuring markets. Most of what is here exists because the tool for the job did not. The degree behind it is Geomatics and Geospatial Information Systems, which is where the spatial and remote-sensing work comes from.',
     lines: [

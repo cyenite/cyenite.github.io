@@ -1,4 +1,7 @@
 :root {
+    color-scheme: dark;
+
+    --tint: 255, 255, 255;
     --void: #080809;
     --panel: #101012;
     --panel-lift: #17171a;
@@ -6,6 +9,9 @@
     --edge: rgba(255, 255, 255, 0.075);
     --edge-lift: rgba(255, 255, 255, 0.15);
     --edge-sunk: rgba(0, 0, 0, 0.6);
+    --bar-bg: rgba(14, 14, 16, 0.76);
+    --shadow: #000;
+    --slide-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23080809' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8h9M8.6 4.4 12.2 8l-3.6 3.6'/%3E%3C/svg%3E");
 
     --text: #f3f3f1;
     --text-soft: #a6a6a2;
@@ -13,6 +19,7 @@
     --text-ghost: #7d7d86;
 
     --signal: #ff5a1f;
+    --signal-ink: #ff5a1f;
     --signal-lit: #ff8656;
     --signal-wash: rgba(255, 90, 31, 0.13);
     --signal-edge: rgba(255, 90, 31, 0.32);
@@ -39,6 +46,32 @@
 
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-snap: cubic-bezier(0.34, 1.4, 0.44, 1);
+}
+
+[data-theme='light'] {
+    color-scheme: light;
+
+    --tint: 0, 0, 0;
+    --void: #f1f1ee;
+    --panel: #ffffff;
+    --panel-lift: #fbfbf9;
+    --panel-deep: #f5f5f2;
+    --edge: rgba(0, 0, 0, 0.1);
+    --edge-lift: rgba(0, 0, 0, 0.24);
+    --edge-sunk: rgba(0, 0, 0, 0.16);
+    --bar-bg: rgba(255, 255, 255, 0.82);
+    --shadow: rgba(24, 24, 28, 0.42);
+
+    --text: #15151a;
+    --text-soft: #4c4c52;
+    --text-faint: #5c5c66;
+    --text-ghost: #6a6a74;
+
+    --signal-ink: #bf3b06;
+    --signal-lit: #a8320a;
+    --slide-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f1f1ee' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8h9M8.6 4.4 12.2 8l-3.6 3.6'/%3E%3C/svg%3E");
+    --signal-wash: rgba(255, 90, 31, 0.1);
+    --signal-edge: rgba(255, 90, 31, 0.38);
 }
 
 *,
@@ -127,8 +160,8 @@ button {
     position: absolute;
     inset: -2px;
     background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        linear-gradient(to right, rgba(var(--tint), 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(var(--tint), 0.028) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: radial-gradient(ellipse 110% 70% at 50% 0%, #000 10%, transparent 72%);
 }
@@ -147,9 +180,14 @@ button {
     inset: 0;
     z-index: 1;
     opacity: 0.4;
+    transition: opacity 0.3s var(--ease);
     pointer-events: none;
     mix-blend-mode: overlay;
 }
+[data-theme='light'] .grain {
+    opacity: 0.16;
+}
+
 
 .shell {
     position: relative;
@@ -174,9 +212,9 @@ button {
     padding: 0 8px 0 10px;
     border: 1px solid var(--edge);
     border-radius: 999px;
-    background: rgba(14, 14, 16, 0.76);
+    background: var(--bar-bg);
     backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: 0 18px 44px -28px #000, inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 18px 44px -28px var(--shadow), inset 0 1px 0 rgba(var(--tint), 0.05);
 }
 
 .nav__mark {
@@ -222,7 +260,7 @@ button {
 
 .nav__link:hover {
     color: var(--text);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(var(--tint), 0.05);
 }
 
 .nav__link.is-live {
@@ -250,7 +288,7 @@ button {
     padding: 0 16px;
     border: 1px solid var(--edge-lift);
     border-radius: 999px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    background: linear-gradient(160deg, rgba(var(--tint), 0.1), rgba(var(--tint), 0.02));
     font-size: var(--t-small);
     font-weight: 600;
     transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
@@ -259,6 +297,39 @@ button {
 .nav__cta:hover {
     border-color: var(--signal-edge);
     background: var(--signal-wash);
+}
+
+.nav__tail {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    color: var(--text-soft);
+    background: linear-gradient(160deg, rgba(var(--tint), 0.1), rgba(var(--tint), 0.02));
+    cursor: pointer;
+    transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.theme:hover {
+    border-color: var(--signal-edge);
+    color: var(--signal-ink);
+    background: var(--signal-wash);
+}
+
+.theme:focus-visible {
+    outline: 2px solid var(--signal-lit);
+    outline-offset: 2px;
 }
 
 /* ------------------------------------------------------------------- card */
@@ -271,9 +342,9 @@ button {
     border: 1px solid var(--edge);
     border-radius: var(--radius);
     background:
-        linear-gradient(162deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 38%),
+        linear-gradient(162deg, rgba(var(--tint), 0.05), rgba(var(--tint), 0) 38%),
         linear-gradient(180deg, var(--panel), var(--panel-deep));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 24px 48px -36px #000;
+    box-shadow: inset 0 1px 0 rgba(var(--tint), 0.045), 0 24px 48px -36px var(--shadow);
     overflow: hidden;
     isolation: isolate;
 }
@@ -283,7 +354,7 @@ button {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(420px 220px at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.055), transparent 70%);
+    background: radial-gradient(420px 220px at var(--mx, 50%) var(--my, 0%), rgba(var(--tint), 0.055), transparent 70%);
     opacity: 0;
     transition: opacity 0.4s var(--ease);
     pointer-events: none;
@@ -304,7 +375,7 @@ button {
 }
 
 .card--quiet {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0));
+    background: linear-gradient(180deg, rgba(var(--tint), 0.022), rgba(var(--tint), 0));
 }
 
 .card__eyebrow {
@@ -345,8 +416,8 @@ button {
 
 .card--link:hover .knob,
 .knob:hover {
-    border-color: var(--signal);
-    color: var(--signal);
+    border-color: var(--signal-ink);
+    color: var(--signal-ink);
     background: var(--signal-wash);
     transform: rotate(45deg);
 }
@@ -425,7 +496,7 @@ button {
     align-items: center;
     gap: 10px;
     margin-bottom: 10px;
-    color: var(--signal);
+    color: var(--signal-ink);
     font-family: var(--font-mono);
     font-size: var(--t-tick);
     letter-spacing: 0.2em;
@@ -527,7 +598,7 @@ button {
     padding: 14px;
     border: 1px solid var(--edge);
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(var(--tint), 0.02);
 }
 
 .ident__badge {
@@ -642,7 +713,7 @@ button {
 
 .orb:hover {
     border-color: var(--signal-edge);
-    color: var(--signal);
+    color: var(--signal-ink);
     background: var(--signal-wash);
     transform: translateY(-2px);
 }
@@ -803,12 +874,18 @@ button {
 }
 
 .card--link:hover .work__glyph {
-    color: var(--signal);
+    color: var(--signal-ink);
 }
 
 .work--shot {
     min-height: 420px;
     padding: 18px;
+    --tint: 255, 255, 255;
+    --text: #f3f3f1;
+    --text-soft: #a6a6a2;
+    --text-faint: #a6a6a2;
+    --edge: rgba(255, 255, 255, 0.14);
+    color: var(--text);
 }
 
 .work--tall {
@@ -951,7 +1028,7 @@ button {
 }
 
 .card--link:hover .work__arrow {
-    color: var(--signal);
+    color: var(--signal-ink);
     transform: translate(3px, -3px);
 }
 
@@ -960,7 +1037,7 @@ button {
 }
 
 .work--loud .work__cue {
-    color: var(--signal);
+    color: var(--signal-ink);
 }
 
 /* --------------------------------------------------------------------- rig */
@@ -1018,7 +1095,7 @@ button {
 }
 
 .tool--top .tool__n {
-    color: var(--signal);
+    color: var(--signal-ink);
 }
 
 /* -------------------------------------------------------------------- tour */
@@ -1055,7 +1132,7 @@ button {
 }
 
 .stop--live .stop__rail {
-    color: var(--signal);
+    color: var(--signal-ink);
 }
 
 .stop__span {
@@ -1188,7 +1265,7 @@ button {
     height: 46px;
     border: 0;
     border-radius: 50%;
-    background: var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23080809' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8h9M8.6 4.4 12.2 8l-3.6 3.6'/%3E%3C/svg%3E") center / 17px no-repeat;
+    background: var(--text) var(--slide-arrow) center / 17px no-repeat;
     cursor: grab;
     transition: background-color 0.3s var(--ease);
 }
@@ -1200,7 +1277,7 @@ button {
     height: 46px;
     border: 0;
     border-radius: 50%;
-    background: var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23080809' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8h9M8.6 4.4 12.2 8l-3.6 3.6'/%3E%3C/svg%3E") center / 17px no-repeat;
+    background: var(--text) var(--slide-arrow) center / 17px no-repeat;
     cursor: grab;
     transition: background-color 0.3s var(--ease);
 }
@@ -1265,7 +1342,7 @@ button {
 }
 
 .foot__link:hover {
-    color: var(--signal);
+    color: var(--signal-ink);
 }
 
 /* ----------------------------------------------------------------- profile */
@@ -1296,7 +1373,7 @@ button {
 }
 
 .profile__grid line {
-    stroke: rgba(255, 255, 255, 0.05);
+    stroke: rgba(var(--tint), 0.05);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
 }
@@ -1580,8 +1657,7 @@ button {
     font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-color-scheme: dark) {
-    .record {
+[data-theme='dark'] .record {
         --gh-bg: #0d1117;
         --gh-fg: #f0f6fc;
         --gh-muted: #9198a1;
@@ -1593,7 +1669,6 @@ button {
         --gh-ma: #d29922;
         --gh-accent: #4493f8;
         --gh-on-tone: #0d1117;
-    }
 }
 
 .record a,

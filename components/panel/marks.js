@@ -143,6 +143,25 @@ const KIND_PATHS = {
     triangle: <path d="M2.3 11.2 7 2.8l4.7 8.4Z" />,
 };
 
+export function Sun({ size = 15 }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
+            <g {...STROKE} strokeWidth="1.3">
+                <circle cx="8" cy="8" r="3.1" />
+                <path d="M8 1.3v1.6M8 13.1v1.6M1.3 8h1.6M13.1 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M12.7 3.3l-1.1 1.1M4.4 11.6l-1.1 1.1" />
+            </g>
+        </svg>
+    );
+}
+
+export function Moon({ size = 15 }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13.4 10.1A5.8 5.8 0 0 1 5.9 2.6a5.9 5.9 0 1 0 7.5 7.5Z" {...STROKE} strokeWidth="1.3" />
+        </svg>
+    );
+}
+
 export function KindMark({ glyph, size = 14 }) {
     return (
         <svg width={size} height={size} viewBox="0 0 14 14" aria-hidden="true">

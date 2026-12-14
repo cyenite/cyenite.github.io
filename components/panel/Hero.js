@@ -34,7 +34,6 @@ const GATES = [
 ];
 
 export default function Hero() {
-    const place = `${OBSERVER.city} · ${Math.abs(OBSERVER.coordinate.lat).toFixed(4)}° S  ${Math.abs(OBSERVER.coordinate.lon).toFixed(4)}° E`;
 
     return (
         <header id="top">
@@ -55,7 +54,7 @@ export default function Hero() {
                                 {OBSERVER.role} · <span className="note">{OBSERVER.handle}</span>
                             </p>
                             <p className="readout" style={{ marginTop: 6 }}>
-                                <Pin size={11} /> {place}
+                                <Pin size={11} /> {OBSERVER.city}
                             </p>
                         </div>
                     </div>

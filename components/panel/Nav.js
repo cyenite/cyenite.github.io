@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import Theme from './Theme';
 import { Benchmark, Doc } from './marks';
 import { CONTACT } from '../../data/show';
 
@@ -48,10 +49,14 @@ export default function Nav() {
                 ))}
             </div>
 
-            <a className="nav__cta" href={CONTACT.resume} download>
-                <Doc size={15} />
-                <span>Résumé</span>
-            </a>
+            <div className="nav__tail">
+                <Theme />
+
+                <a className="nav__cta" href={CONTACT.resume} download>
+                    <Doc size={15} />
+                    <span>Résumé</span>
+                </a>
+            </div>
         </nav>
     );
 }
