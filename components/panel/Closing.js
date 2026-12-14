@@ -88,8 +88,7 @@ export default function Closing() {
 
             <footer className="foot" style={{ gridColumn: '1 / -1' }}>
                 <p className="readout">
-                    {OBSERVER.city} · {Math.abs(OBSERVER.coordinate.lat).toFixed(4)}° S{' '}
-                    {Math.abs(OBSERVER.coordinate.lon).toFixed(4)}° E · every number on this page is derived
+                    {OBSERVER.city} · every number on this page is derived
                 </p>
                 <nav className="foot__links" aria-label="Elsewhere">
                     <a className="foot__link" href={CONTACT.github} target="_blank" rel="noreferrer">
